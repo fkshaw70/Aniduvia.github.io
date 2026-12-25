@@ -175,6 +175,19 @@ header{padding:12px 4%;background:rgba(10,4,20,.88);backdrop-filter:blur(18px);b
 .chip{border-radius:99px;background:rgba(255,255,255,.08)}
 @media(min-width:900px){.rw{gap:20px}.card{flex-basis:260px}.hero{margin:22px 4%}}
 @media(max-width:600px){header{padding:10px 4%;gap:8px}.logo{height:36px}.w{padding:24px 4%}.sh{align-items:flex-start}.sh h2,.w h2{font-size:21px}.rw{gap:12px}.card{flex:0 0 calc(50% - 6px);aspect-ratio:2/3;border-radius:20px}.ct{padding:40px 10px 12px}.ct b{font-size:14px}.ct small{font-size:12px}.hero{height:78vh;min-height:520px;margin:12px 4%;border-radius:24px}.hero .hc{left:5%;right:5%;bottom:56px;gap:12px}.hero h1{font-size:clamp(26px,7vw,34px)}.hero p{-webkit-line-clamp:4;font-size:14px}.hero .bs{gap:8px}.hero .bt{padding:12px 18px;font-size:14px}}
+
+/* Hero banner layout repair */
+.hero{position:relative;height:clamp(520px,78vh,680px);min-height:520px;background:#10051e}
+.hero .sl:after{background:linear-gradient(90deg,rgba(8,3,18,.88),rgba(8,3,18,.35)),linear-gradient(0deg,rgba(8,3,18,.98),transparent 72%)}
+.hero .hc{top:auto!important;bottom:86px!important;left:5%!important;right:5%!important;max-width:650px;gap:12px!important;opacity:1!important;transform:none!important}
+.hero .hc h1{display:block!important;opacity:1!important;transform:none!important;font-size:clamp(26px,5vw,52px);line-height:1.08;margin:0 0 8px!important}
+.hero .wd span{opacity:1!important;transform:none!important;animation:none!important}
+.hero .hc>:not(h1){opacity:1!important;transform:none!important;animation:none!important}
+.hero .hc p{font-size:clamp(13px,1.8vw,17px);line-height:1.5;margin:0;max-width:580px;-webkit-line-clamp:3}
+.hero .chips{display:flex;flex-wrap:wrap;gap:7px}.hero .chip{font-size:12px;padding:7px 11px}
+.hero .bs{display:flex;flex-wrap:wrap;gap:10px;margin-top:5px}.hero .bt{display:inline-flex;align-items:center;justify-content:center;padding:13px 22px;min-height:48px}
+.hero .hn{left:5%;bottom:18px!important;display:flex;align-items:center;gap:9px}.hero .hn .ib{width:38px;height:38px;min-width:38px}.hero #dt i{width:16px;height:6px}.hero #dt i.on{width:30px}
+@media(max-width:600px){.hero{height:560px!important;min-height:560px!important;margin:12px 4%!important;border-radius:24px!important}.hero .sl:after{background:linear-gradient(0deg,rgba(8,3,18,.98),rgba(8,3,18,.62) 48%,rgba(8,3,18,.08))}.hero .hc{left:5%!important;right:5%!important;bottom:72px!important;gap:10px!important}.hero .hc h1{font-size:28px;line-height:1.12}.hero .hc p{font-size:13px;line-height:1.45;-webkit-line-clamp:3}.hero .bs{gap:8px}.hero .bt{padding:11px 15px;min-height:44px;font-size:14px}.hero .hn{bottom:12px!important}.hero .hn .ib{width:32px;height:32px;min-width:32px}}
 </style></head><body>
 <noscript><h1>ANIDUVIA</h1><p>Watch anime series and movies online. Please enable JavaScript to use this site.</p></noscript><canvas id=bg></canvas><div id=sp><img src="logo.png" alt=""><i></i><b></b></div><div id=wipe></div>
 <header><a href="#/"><img class=logo src="logo.png" alt=ANIDUVIA></a>
