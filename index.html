@@ -155,6 +155,26 @@ footer{border-top:1px solid #272727;padding-bottom:70px}
 .mq{opacity:.15}
 @media(min-width:700px){.rw,.grid{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}.hero{margin:20px 3%;min-height:300px}}
 @media(max-width:600px){header{padding:10px 4%;gap:8px}.logo{height:32px}.w{padding:18px 4%}.rw,.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 10px}.hero{min-height:240px;margin:12px 4%}.hero .hc{left:5%;right:5%;bottom:20px}.hero p{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.hero h1{font-size:25px}.sh h2,.w h2{font-size:19px}}
+
+/* ---------- Aniduvia reference-inspired section layout ---------- */
+:root{--bg:#10051e;--card:#1b1029;--p:#e52a9b;--s:#7738e8;--t2:#b9aec8;--b:rgba(255,255,255,.10)}
+body{background:linear-gradient(180deg,#16082b 0%,#10051e 50%,#19051b 100%);color:#f8f4ff}
+body:before,body:after{display:block!important;opacity:.12;filter:blur(120px)}
+header{padding:12px 4%;background:rgba(10,4,20,.88);backdrop-filter:blur(18px);border-bottom:1px solid rgba(180,110,255,.14)}
+.ib{width:48px;height:48px;min-width:48px;border-radius:50%;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.08)}
+.w{padding:28px 4%;max-width:1500px}
+.sh{align-items:center;margin-bottom:18px}.sh h2,.w h2{font-size:clamp(21px,3vw,30px);font-weight:800}.sh p{font-size:14px;color:#b9aec8}
+.rw{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 0 18px;scrollbar-width:none}.rw::-webkit-scrollbar{display:none}
+.card{flex:0 0 clamp(155px,43vw,260px);aspect-ratio:2/3;border:1px solid rgba(255,255,255,.08);border-radius:22px;overflow:hidden;background:#1b1029;scroll-snap-align:start;position:relative}
+.card img{width:100%;height:100%;aspect-ratio:auto;object-fit:cover;border-radius:0;background:#241637}
+.ct{position:absolute;left:0;right:0;bottom:0;padding:48px 14px 14px;background:linear-gradient(transparent,rgba(8,3,15,.94));display:flex;flex-direction:column;gap:4px}.ct b{font-size:clamp(14px,2vw,19px);line-height:1.28}.ct small{font-size:13px;color:#d0c4dc}
+.rt{top:12px;right:12px;border-radius:99px;background:rgba(12,5,24,.82);padding:6px 11px;color:#ffd35c}.rk{top:12px;left:12px}
+.hero{height:min(78vh,690px);min-height:480px;max-height:none;margin:16px 4%;border-radius:28px;overflow:hidden;border:1px solid rgba(190,110,255,.28)}
+.hero .sl{border-radius:28px}.hero .sl:after{background:linear-gradient(90deg,rgba(10,3,20,.88),rgba(10,3,20,.12)),linear-gradient(0deg,#10051e,transparent 45%)}
+.hero .hc{left:6%;right:6%;bottom:70px;max-width:680px;gap:16px}.hero h1{font-size:clamp(28px,6vw,56px)}.hero p{font-size:clamp(14px,2vw,19px);line-height:1.65}.hero .orb{display:block}.hero .pill{border-radius:99px}.bt{border-radius:99px;background:linear-gradient(110deg,#ed269b,#9135e9);box-shadow:0 10px 30px rgba(225,38,155,.22)}.bt.o{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12)}
+.chip{border-radius:99px;background:rgba(255,255,255,.08)}
+@media(min-width:900px){.rw{gap:20px}.card{flex-basis:260px}.hero{margin:22px 4%}}
+@media(max-width:600px){header{padding:10px 4%;gap:8px}.logo{height:36px}.w{padding:24px 4%}.sh{align-items:flex-start}.sh h2,.w h2{font-size:21px}.rw{gap:12px}.card{flex:0 0 calc(50% - 6px);aspect-ratio:2/3;border-radius:20px}.ct{padding:40px 10px 12px}.ct b{font-size:14px}.ct small{font-size:12px}.hero{height:78vh;min-height:520px;margin:12px 4%;border-radius:24px}.hero .hc{left:5%;right:5%;bottom:56px;gap:12px}.hero h1{font-size:clamp(26px,7vw,34px)}.hero p{-webkit-line-clamp:4;font-size:14px}.hero .bs{gap:8px}.hero .bt{padding:12px 18px;font-size:14px}}
 </style></head><body>
 <noscript><h1>ANIDUVIA</h1><p>Watch anime series and movies online. Please enable JavaScript to use this site.</p></noscript><canvas id=bg></canvas><div id=sp><img src="logo.png" alt=""><i></i><b></b></div><div id=wipe></div>
 <header><a href="#/"><img class=logo src="logo.png" alt=ANIDUVIA></a>
