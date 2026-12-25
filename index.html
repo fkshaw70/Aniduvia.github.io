@@ -212,7 +212,7 @@ const tn=(f,d,ty='sine',v=.05,s=0,f2)=>{if(!on)return;try{const a=au(),o=a.creat
 return{get on(){return on},toggle(){on=!on;localStorage.sfx=on?1:0;return on},tap:()=>tn(520,.08,'triangle',.05,0,780),tick:()=>tn(1500,.03,'sine',.012),swish:()=>tn(250,.4,'sawtooth',.012,0,1100),whoosh:()=>{tn(140,.55,'sawtooth',.02,0,900);tn(900,.4,'sine',.015,.15,300)},ok:()=>{tn(660,.18,'sine',.05);tn(990,.3,'sine',.05,.1)},err:()=>tn(220,.3,'square',.025,0,110)}})();
 const toast=m=>{const t=$('#ts');t.textContent=m;t.className='on';/fail|cannot|error|invalid|wrong|not |must|limit|enter|choose|required|match/i.test(m)?SFX.err():SFX.ok();clearTimeout(tm);tm=setTimeout(()=>t.className='',3200)};
 const DD='ANIDUVIA is an anime streaming platform. Watch anime series and movies online, save your wishlist and continue watching where you left off.';
-const seo=(t,d,img,ld)=>{const T=t?t+' · ANIDUVIA':'ANIDUVIA | Watch Anime Online',D=(d||DD).replace(/\s+/g,' ').slice(0,160),I=img||C.SITE+'logo.png',m=(k,v,a='name')=>{const e=document.querySelector(`meta[${a}="${k}"]`);if(e)e.content=v};document.title=T;m('description',D);m('og:title',T,'property');m('og:description',D,'property');m('og:image',I,'property');m('og:url',location.origin+location.pathname,'property');const can=document.querySelector('link[rel="canonical"]');if(can)can.href=location.origin+location.pathname;m('twitter:title',T);m('twitter:description',D);m('twitter:image',I);const o=$('#ld2');if(o)o.remove();if(ld){const l=document.createElement('script');l.id='ld2';l.type='application/ld+json';l.textContent=JSON.stringify(ld);document.head.appendChild(l)}};
+const seo=(t,d,img,ld)=>{const T=t?t+' · ANIDUVIA':'ANIDUVIA | Watch Anime Online',D=(d||DD).replace(/\s+/g,' ').slice(0,160),I=img||C.SITE+'logo.png',m=(k,v,a='name')=>{const e=document.querySelector(`meta[${a}="${k}"]`);if(e)e.content=v};document.title=T;m('description',D);m('og:title',T,'property');m('og:description',D,'property');m('og:image',I,'property');m('og:url',C.SITE,'property');m('twitter:title',T);m('twitter:description',D);m('twitter:image',I);const o=$('#ld2');if(o)o.remove();if(ld){const l=document.createElement('script');l.id='ld2';l.type='application/ld+json';l.textContent=JSON.stringify(ld);document.head.appendChild(l)}};
 const isA=()=>!!(me&&P&&['admin','owner'].includes(String(P.role||'').toLowerCase()));
 const socials=()=>`<div class=soc><a class="sc yt" href="${C.L.yt}" target=_blank rel=noopener>▶ YouTube</a><a class="sc ig" href="${C.L.ig}" target=_blank rel=noopener>◎ Instagram</a><a class="sc tgm" href="${C.L.tg}" target=_blank rel=noopener>✈ Telegram</a></div>`;
 $('#ft').innerHTML='<h3>Join the crew</h3><p class=mu>Follow ANIDUVIA Studio</p>'+socials()+'<p>© ANIDUVIA Studio</p>';
@@ -232,60 +232,20 @@ if(m=='up'){const n=$('#un').value.trim();if(!n)return er('Choose a username.');
 const r=await sb.auth.signUp({email:e,password:p,options:{data:{full_name:n}}});if(r.error)return er(r.error.message);if(r.data.session){$('#md').innerHTML='';toast('Welcome to ANIDUVIA, '+n+'!')}else{auth('in');toast('Account created. Check your email to confirm, then log in.')}}
 else{const r=await sb.auth.signInWithPassword({email:e,password:p});if(r.error)return er(r.error.message);$('#md').innerHTML='';toast('Welcome back!')}}
 async function rp(){const e=$('#em').value.trim();if(!e)return $('#er').textContent='Type your email above first.';const r=await sb.auth.resetPasswordForEmail(e,{redirectTo:location.href.split('#')[0]});toast(r.error?r.error.message:'Reset link sent to your email')}
-const lo=()=>sb.auth.signOut().then(()=>{go('#/');toast('Logged out')});
+const lo=()=>sb.auth.signOut().then(()=>{location.hash='#/';toast('Logged out')});
 $('#pb').onclick=()=>me?$('#pm').classList.toggle('on'):auth();
 async function setU(s){me=s?.user||null;P=null;W=new Set();if(me){const[{data:p},{data:w}]=await Promise.all([sb.from('profiles').select('*').eq('id',me.id).single(),sb.from('wishlist').select('anime_id').eq('user_id',me.id)]);P=p;W=new Set((w||[]).map(x=>x.anime_id))}hdr()}
 function hdr(){$('#pb').innerHTML=me?av(P?.name||me.email,P?.avatar):'Login';
 $('#pm').innerHTML=me?`<div class=pmh>${av(P?.name||me.email,P?.avatar)}<div><b>${esc(P?.name||'')}</b><small>${esc(me.email)}</small></div></div><a href="#/me">My profile</a><a href="#/wish">Wishlist</a>${isA()?'<a class=ad href="#/admin">Admin studio</a>':''}<a onclick=lo()>Log out</a>`:'';
 $('#dr').innerHTML=`<div class=sbox2><input id=q2 placeholder="Search anime…" autocomplete=off><div class=sg></div></div>`+[['','Home'],['s/','Browse'],['t/Movie','Anime Movies'],['t/Series','Anime Series'],['wish','Wishlist'],['me','My Profile']].map(([h,t])=>`<a href="#/${h}">${t}</a>`).join('')+(isA()?'<a class=ad href="#/admin">Admin studio</a>':'')+(me?'<a onclick=lo()>Log out</a>':'<a onclick=auth()>Login / Sign up</a>')+socials();bs($('#q'));bs($('#q2'))}
-function bs(i){i.oninput=()=>{const n=i.value.toLowerCase().trim(),g=i.nextElementSibling;if(!n)return g.innerHTML='';g.innerHTML=A.filter(a=>a.published&&[a.title,a.alt_title].join(' ').toLowerCase().includes(n)).slice(0,6).map(a=>`<a href="#/a/${a.id}" onclick="this.parentNode.innerHTML=''">${im(a.poster)}<span>${esc(a.title)}</span></a>`).join('')};i.onkeydown=e=>{if(e.key=='Enter'&&i.value.trim()){i.nextElementSibling.innerHTML='';go('#/s/'+encodeURIComponent(i.value.trim()))}}}
+function bs(i){i.oninput=()=>{const n=i.value.toLowerCase().trim(),g=i.nextElementSibling;if(!n)return g.innerHTML='';g.innerHTML=A.filter(a=>a.published&&[a.title,a.alt_title].join(' ').toLowerCase().includes(n)).slice(0,6).map(a=>`<a href="#/a/${a.id}" onclick="this.parentNode.innerHTML=''">${im(a.poster)}<span>${esc(a.title)}</span></a>`).join('')};i.onkeydown=e=>{if(e.key=='Enter'&&i.value.trim()){i.nextElementSibling.innerHTML='';location.hash='#/s/'+encodeURIComponent(i.value.trim())}}}
 /* ---------- upload ---------- */
 async function up(file,max,folder){const bm=await createImageBitmap(file),s=Math.min(1,max/Math.max(bm.width,bm.height)),c=document.createElement('canvas');c.width=Math.round(bm.width*s);c.height=Math.round(bm.height*s);c.getContext('2d').drawImage(bm,0,0,c.width,c.height);const blob=await new Promise(r=>c.toBlob(r,'image/webp',.86)),path=`${folder}/${Date.now()}.webp`;const{error}=await sb.storage.from('media').upload(path,blob,{contentType:'image/webp'});if(error)throw error;return sb.storage.from('media').getPublicUrl(path).data.publicUrl}
 /* ---------- data & router ---------- */
 async function loadA(){const{data}=await sb.from('anime').select('*').order('created_at',{ascending:false});A=data||[]}
 const rv=()=>{const o=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&(e.target.classList.add('in'),o.unobserve(e.target))),{threshold:.08});document.querySelectorAll('.rv').forEach(x=>o.observe(x))};
 
-// ---------- SEO-friendly path router (legacy hash routes remain supported) ----------
-function pathFromHash(h){
- const p=String(h||'#/').replace(/^#\/?/,'').split('/'),r=p.shift()||'',v=p.join('/');
- const enc=x=>x.split('/').map(s=>s?encodeURIComponent(decodeURIComponent(s)):s).join('/');
- if(!r)return '/';
- if(r==='s')return v?'/search/'+enc(v):'/browse/';
- if(r==='t')return '/type/'+enc(v);
- if(r==='a')return '/anime/'+enc(v);
- if(r==='w')return '/watch/'+enc(v);
- if(r==='g')return '/genre/'+enc(v);
- if(r==='l')return '/language/'+enc(v);
- if(r==='wish')return '/wishlist';
- if(r==='me')return '/profile';
- if(r==='admin')return '/admin';
- return '/';
-}
-function hashFromPath(path){
- const p=decodeURI(String(path||'/').replace(/^\/+|\/+$/g,'' )).split('/'),r=p.shift()||'',v=p.join('/');
- if(!r)return '/';
- if(r==='browse')return '/s/';
- if(r==='search')return '/s/'+v;
- if(r==='type')return '/t/'+v;
- if(r==='anime')return '/a/'+v;
- if(r==='watch')return '/w/'+v;
- if(r==='genre')return '/g/'+v;
- if(r==='language')return '/l/'+v;
- if(r==='wishlist')return '/wish';
- if(r==='profile')return '/me';
- if(r==='admin')return '/admin';
- return '/';
-}
-function go(h){const p=pathFromHash(h);if(location.pathname!==p){history.pushState({},'',p)}R()}
-function upgradeLinks(root=document){
- root.querySelectorAll?.('a[href^="#/"]').forEach(a=>{const h=a.getAttribute('href');a.setAttribute('href',pathFromHash(h))});
-}
-upgradeLinks();
-new MutationObserver(ms=>ms.forEach(m=>{if(m.type==='childList')m.addedNodes.forEach(n=>{if(n.nodeType===1){if(n.matches?.('a[href^="#/"]'))n.setAttribute('href',pathFromHash(n.getAttribute('href')));upgradeLinks(n)}});else if(m.type==='attributes'&&m.target.matches?.('a[href^="#/"]'))m.target.setAttribute('href',pathFromHash(m.target.getAttribute('href')))})).observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['href']});
-document.addEventListener('click',e=>{const a=e.target.closest?.('a[href^="/"]');if(!a||e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||a.target||a.hasAttribute('download'))return;const u=new URL(a.href,location.href);if(u.origin!==location.origin||hashFromPath(u.pathname)==='/')return;e.preventDefault();history.pushState({},'',u.pathname+u.search);R()});
-addEventListener('popstate',R);
-
-async function R(){clearInterval(hi);clearInterval(yti);$('#dr').classList.remove('on');$('#pm').classList.remove('on');const w=$('#wipe');if(!first){w.classList.remove('go');void w.offsetWidth;w.classList.add('go');SFX.whoosh();await new Promise(r=>setTimeout(r,290))}first=0;scrollTo(0,0);seo();const route=location.hash?location.hash.slice(1):hashFromPath(location.pathname);const[,r,a]=(route||'/').split('/').map(decodeURIComponent);
+async function R(){clearInterval(hi);clearInterval(yti);$('#dr').classList.remove('on');$('#pm').classList.remove('on');const w=$('#wipe');if(!first){w.classList.remove('go');void w.offsetWidth;w.classList.add('go');SFX.whoosh();await new Promise(r=>setTimeout(r,290))}first=0;scrollTo(0,0);seo();const[,r,a]=(location.hash.slice(1)||'/').split('/').map(decodeURIComponent);
 try{if(!r)await home();else if(r=='a')await detail(a);else if(r=='w')await watch(a);else if(r=='s')browse(a||'');else if(r=='g')browse('',a);else if(r=='t')browse('','',a);else if(r=='l')browse('','','',a);else if(r=='wish')wish();else if(r=='me')await prof();else if(r=='admin')await admin();else app.innerHTML='<p class=w>Page not found</p>'}catch(e){app.innerHTML=`<p class=w>Something went wrong: ${esc(e.message)}</p>`}rv()}
 addEventListener('hashchange',R);
 /* ---------- home ---------- */
@@ -342,7 +302,7 @@ const fl=d=>{const f=$('#fl');f.textContent=(d>0?'+':'−')+Math.abs(d)+'s';f.st
 const sk10=d=>{M.seek(Math.max(0,Math.min(M.dur()||1e9,M.cur()+d)));fl(d);upd()};
 const setP=p=>{pl=p;$('#bp').innerHTML=IC(p?I.pause:I.play);show()};
 const tick=()=>{upd();if(me&&pl&&M.dur()&&Date.now()-last>5000){last=Date.now();sb.from('progress').upsert({user_id:me.id,episode_id:id,anime_id:e.anime_id,pos:M.cur(),dur:M.dur(),updated_at:new Date().toISOString()})}};
-const end=()=>{setP(false);c.classList.add('show');if(nx&&$('#an').checked)go('#/w/'+nx.id)};
+const end=()=>{setP(false);c.classList.add('show');if(nx&&$('#an').checked)location.hash='#/w/'+nx.id};
 const bad=()=>{clearInterval(yti);$('#pw').innerHTML='<p class=er2>This video could not be loaded. Please check your internet and try again.</p>'};
 let dead=false;const fbk=()=>{dead=true;$('#pw').innerHTML=`<iframe class=ifr src="${esc(em)}" allowfullscreen allow="autoplay;fullscreen;picture-in-picture" referrerpolicy="strict-origin-when-cross-origin"></iframe><div class=shield></div><button class="cb xb xf" id=xb>${IC(I.close)}</button>`;$('#xb').onclick=fsT};
 const ask=()=>{if(pr&&pr.pos>10&&confirm('Resume from '+T(pr.pos)+'?'))M.seek(pr.pos)};
@@ -386,7 +346,7 @@ $('#md').innerHTML=`<div class=mb><div class="bx sheet"><div class=shh><h3>${id?
 <div class=bs><button class="bt o" onclick="sa(false)">Save draft</button><button class=bt onclick="sa(true)">Publish</button></div></div></div>`;pvr()}
 async function sa(pub){const o=col($('#af'));o.published=pub;o.genres=(o.genres||'').split(',').filter(Boolean);o.languages=(o.languages||'').split(',').filter(Boolean);if(!o.title)return toast('Please add a title');const r=eid?await sb.from('anime').update(o).eq('id',eid):await sb.from('anime').insert(o);if(r.error)return toast(r.error.message);$('#md').innerHTML='';toast(pub?'Published!':'Saved as draft');await loadA();admin()}
 async function da(id){const a=A.find(x=>x.id==id);if(confirm('Delete "'+a.title+'" and all its episodes? This cannot be undone.')){const r=await sb.from('anime').delete().eq('id',id);if(r.error)return toast(r.error.message);toast('Deleted');await loadA();admin()}}
-async function admin(){if(!isA()){app.innerHTML=`<section class=w><h2>Admin studio</h2><div class=bx2><p><b>Admin permission required</b></p><p class=mu>Signed in: ${esc(me?.email||'Not logged in')}<br>Profile role: ${esc(P?.role||'not set')}</p><p class=mu>To enable Studio, set your own row in Supabase Table Editor → profiles → role to <code>admin</code> (or <code>owner</code>). Then sign out and sign in again. Do not make public signup able to assign admin roles.</p><div class=bs><button class=bt onclick=auth()>Login / Sign up</button><button class="bt o" onclick="go('#/')">Back home</button></div></div></section>`;return}
+async function admin(){if(!isA()){app.innerHTML=`<section class=w><h2>Admin studio</h2><div class=bx2><p><b>Admin permission required</b></p><p class=mu>Signed in: ${esc(me?.email||'Not logged in')}<br>Profile role: ${esc(P?.role||'not set')}</p><p class=mu>To enable Studio, set your own row in Supabase Table Editor → profiles → role to <code>admin</code> (or <code>owner</code>). Then sign out and sign in again. Do not make public signup able to assign admin roles.</p><div class=bs><button class=bt onclick=auth()>Login / Sign up</button><button class="bt o" onclick="location.hash='#/'">Back home</button></div></div></section>`;return}
 const[{data:ep},{count:uc},{count:cc}]=await Promise.all([sb.from('episodes').select('id,anime_id,video_url,embed_url'),sb.from('profiles').select('*',{count:'exact',head:true}),sb.from('comments').select('*',{count:'exact',head:true})]);const E=ep||[],miss=E.filter(x=>!x.video_url&&!x.embed_url).length,st=(t,n)=>`<div class=stc><small>${t}</small><b>${n}</b></div>`;
 app.innerHTML=`<section class=w><h2>Admin studio</h2><div class=stg>${st('Anime',A.length)}${st('Episodes',E.length)}${st('Users',uc)}${st('Comments',cc)}</div>${miss?`<p class=ee>⚠ ${miss} episode(s) have no video yet.</p><br>`:''}<div class=ag><div class=nw onclick=ae()><span>＋</span>New anime</div>${A.map((a,k)=>`<div class=ac style="--i:${k}">${im(a.poster)}<div class=ai><b>${esc(a.title)}</b><span class="st ${a.published?'ok':''}">${a.published?'Published':'Draft'}</span><small>${a.type} · ${E.filter(x=>x.anime_id==a.id).length} episodes</small><div class=acts><button class="bt sm o" onclick="ae('${a.id}')">Edit</button><button class="bt sm" onclick="ax('${a.id}')">Episodes</button><button class="bt sm dl" onclick="da('${a.id}')">🗑 Delete</button></div></div></div>`).join('')}</div></section>`}
 /* episodes sheet */
@@ -416,5 +376,5 @@ const url=await upv(f,'videos',p=>{b.style.width=(p*100)+'%';s.textContent='Uplo
 catch(e){s.textContent='＋ Tap to choose video';b.style.width=0;toast('Upload failed: '+e.message)}}
 async function sk(i){const f=i.files[0];if(!f)return;const l=i.closest('.pk'),s=l.querySelector('span');try{let t=await f.text();if(!/^\s*WEBVTT/.test(t))t='WEBVTT\n\n'+t.replace(/(\d+:\d+:\d+),(\d+)/g,'$1.$2');const p=`subs/${Date.now()}.vtt`,r=await sb.storage.from('media').upload(p,new Blob([t],{type:'text/vtt'}),{contentType:'text/vtt'});if(r.error)throw r.error;l.querySelector('[data-f=subtitle_url]').value=sb.storage.from('media').getPublicUrl(p).data.publicUrl;s.textContent='✓ Subtitles added. Tap to replace'}catch(e){toast('Subtitle upload failed: '+e.message)}}
 /* ---------- boot ---------- */
-(async()=>{await loadA();const{data:{session}}=await sb.auth.getSession();await setU(session);sb.auth.onAuthStateChange((ev,s)=>{if(ev=='PASSWORD_RECOVERY'){go('#/me');toast('Set your new password below')}if((s?.user?.id||0)!=(me?.id||0))setU(s).then(R)});setTimeout(()=>$('#sp')?.remove(),2500);R()})();
+(async()=>{await loadA();const{data:{session}}=await sb.auth.getSession();await setU(session);sb.auth.onAuthStateChange((ev,s)=>{if(ev=='PASSWORD_RECOVERY'){location.hash='#/me';toast('Set your new password below')}if((s?.user?.id||0)!=(me?.id||0))setU(s).then(R)});setTimeout(()=>$('#sp')?.remove(),2500);R()})();
 </script></body></html>
