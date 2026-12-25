@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://aniduvia.github.io/sitemap.xml
+Sitemap: https://aniduvia.pages.dev/sitemap.xml
