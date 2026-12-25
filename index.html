@@ -110,7 +110,52 @@ footer{padding:20px 4% 60px;text-align:center;color:var(--t2)}.soc{display:flex;
 .hero.emp{height:min(58vh,460px)}.emp .hc{bottom:50px}footer h3{margin:0 0 4px}.bar{height:6px;border-radius:9px;background:#26242f;overflow:hidden}.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--p),var(--s));transition:.2s}.pkb.vid{min-height:96px}
 @media(min-width:900px){nav{display:flex}.hm{display:none}.sbox{display:block}.dt{grid-template-columns:210px 1fr}.dh{height:56vh}.stg{grid-template-columns:repeat(4,1fr)}}
 @media(prefers-reduced-motion:reduce){*,:before,:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
-#bcs{position:relative;display:flex;align-items:center;justify-content:center;gap:12px;padding:14px 4%;background:linear-gradient(180deg,#0b0912,var(--bg));border-top:1px solid var(--b);font-size:12px;color:var(--t2);letter-spacing:.2px}#bcs:before{content:"";position:absolute;top:-1px;left:50%;transform:translateX(-50%);width:min(240px,50%);height:1px;background:linear-gradient(90deg,transparent,var(--s),var(--p),transparent)}#bcs a{display:inline-flex;align-items:center;gap:10px;color:inherit;text-decoration:none;transition:.3s}#bcs a:hover{color:#fff}#bcs img{width:32px;height:32px;border-radius:50%;object-fit:cover;display:block;border:1.5px solid rgba(255,255,255,.18);transition:.3s}#bcs a:hover img{border-color:var(--p);transform:scale(1.06)}#bcs b{font-weight:600;color:#e4e4e7}</style></head><body>
+#bcs{position:relative;display:flex;align-items:center;justify-content:center;gap:12px;padding:14px 4%;background:linear-gradient(180deg,#0b0912,var(--bg));border-top:1px solid var(--b);font-size:12px;color:var(--t2);letter-spacing:.2px}#bcs:before{content:"";position:absolute;top:-1px;left:50%;transform:translateX(-50%);width:min(240px,50%);height:1px;background:linear-gradient(90deg,transparent,var(--s),var(--p),transparent)}#bcs a{display:inline-flex;align-items:center;gap:10px;color:inherit;text-decoration:none;transition:.3s}#bcs a:hover{color:#fff}#bcs img{width:32px;height:32px;border-radius:50%;object-fit:cover;display:block;border:1.5px solid rgba(255,255,255,.18);transition:.3s}#bcs a:hover img{border-color:var(--p);transform:scale(1.06)}#bcs b{font-weight:600;color:#e4e4e7}
+/* ---------- clean YouTube-inspired layout (visual only) ---------- */
+:root{--bg:#0f0f0f;--card:#181818;--p:#ff0033;--s:#303030;--t2:#aaa;--b:rgba(255,255,255,.10);--d:'Plus Jakarta Sans',sans-serif}
+body{background:var(--bg);color:#f1f1f1}
+body:before,body:after,#bg{display:none!important}
+header{padding:12px 3%;background:#0f0f0f;border-bottom:1px solid #272727;backdrop-filter:none}
+.logo{animation:none;filter:none}
+nav{color:#aaa}
+nav a:after{background:#ff0033}
+.ib{background:#222;border:0;border-radius:12px}
+.ib:hover{background:#333;border-color:transparent}
+.pm{background:#202020;border:1px solid #333;border-radius:16px}
+.pm a:hover{background:#303030}
+.w{padding:22px 3%;max-width:1600px;margin:0 auto}
+.sh{margin-bottom:16px}
+.sh h2,.w h2{font-size:21px;font-weight:800;letter-spacing:-.4px}
+.sh p{color:#aaa;font-size:13px}
+.rw{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:18px 14px;overflow:visible;padding:0}
+.card{background:transparent;border:0;border-radius:0;box-shadow:none;transform:none!important;animation:none!important;min-width:0}
+.card img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px;background:#222}
+.card:hover img{transform:none;filter:brightness(1.08)}
+.ct{padding:9px 0 0;gap:5px}
+.ct b{font-size:14px;line-height:1.35}
+.ct small{font-size:12px;color:#aaa}
+.rt{top:8px;right:8px;border-radius:6px;background:rgba(0,0,0,.8)}
+.rk{top:8px;left:8px}
+.hero{height:auto;min-height:260px;max-height:360px;margin:16px 3%;border-radius:14px;overflow:hidden}
+.hero .sl{border-radius:14px}
+.hero .hc{left:5%;bottom:28px;max-width:600px}
+.hero h1{font-size:clamp(25px,4vw,42px)}
+.hero p{font-size:14px;max-width:520px}
+.hero .orb{display:none}
+.hero .pill,.chip{border-radius:6px}
+.bt{border-radius:10px;background:#ff0033}
+.bt.o{background:#252525;border:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:20px 14px}
+.fl{gap:8px}
+.fl select{background:#222;border:1px solid #333;border-radius:10px}
+footer{border-top:1px solid #272727;padding-bottom:70px}
+.sc{border-radius:10px}
+#bcs{background:#0f0f0f;border-color:#272727}
+#bcs:before{display:none}
+.mq{opacity:.15}
+@media(min-width:700px){.rw,.grid{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}.hero{margin:20px 3%;min-height:300px}}
+@media(max-width:600px){header{padding:10px 4%;gap:8px}.logo{height:32px}.w{padding:18px 4%}.rw,.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 10px}.hero{min-height:240px;margin:12px 4%}.hero .hc{left:5%;right:5%;bottom:20px}.hero p{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.hero h1{font-size:25px}.sh h2,.w h2{font-size:19px}}
+</style></head><body>
 <noscript><h1>ANIDUVIA</h1><p>Watch anime series and movies online. Please enable JavaScript to use this site.</p></noscript><canvas id=bg></canvas><div id=sp><img src="logo.png" alt=""><i></i><b></b></div><div id=wipe></div>
 <header><a href="#/"><img class=logo src="logo.png" alt=ANIDUVIA></a>
 <nav><a href="#/">Home</a><a href="#/s/">Browse</a><a href="#/t/Movie">Movies</a><a href="#/t/Series">Series</a><a href="#/wish">Wishlist</a></nav>
