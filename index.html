@@ -23,7 +23,7 @@
 <meta name="twitter:image" content="https://aniduvia.pages.dev/logo.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"ANIDUVIA","alternateName":"Aniduvia","url":"https://aniduvia.pages.dev/"},{"@type":"Organization","name":"ANIDUVIA Studio","url":"https://aniduvia.pages.dev/","logo":"https://aniduvia.pages.dev/logo.png","sameAs":["https://youtube.com/@aniduvia","https://www.instagram.com/aniduvia_studio/","https://t.me/aniduvia_studio"]}]}</script>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script><link rel="stylesheet" href="/style.css?v=5">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script><link rel="stylesheet" href="/style.css?v=6">
 </head><body>
 <noscript><h1>ANIDUVIA</h1><p>Watch anime series and movies online. Please enable JavaScript to use this site.</p></noscript><canvas id=bg></canvas><div id=sp><img src="/logo.png" alt=""><i></i><b></b></div><div id=wipe></div>
 <header><a href="/"><img class=logo src="/logo.png" alt=ANIDUVIA></a>
@@ -84,7 +84,7 @@ addEventListener('popstate',R);
 /* ---------- home ---------- */
 const LG=['Japanese','English','Hindi','Bengali','Tamil','Telugu','Korean','Chinese','French','Spanish','German','Arabic','Russian'],lb=l=>l=='Japanese'?'Japanese':l+' Dub',lc=l=>({Japanese:'JP',Hindi:'HI',English:'EN',Bengali:'BN',Tamil:'TA',Telugu:'TE',Korean:'KO',Chinese:'ZH',French:'FR',Spanish:'ES',German:'DE',Arabic:'AR',Russian:'RU'}[l]||l.slice(0,2).toUpperCase());
 const cd=(a,i,j=0)=>`<a class=card style="--i:${j}" href="/a/${a.id}">${im(a.poster)}${i!=null?`<em class=rk>${i+1}</em>`:''}<span class=rt>★ ${a.rating??'–'}</span><div class=ct><b>${esc(a.title)}</b><small>${a.year||''} · ${a.type} · ${esc((a.genres||[])[0]||'')}</small>${(a.languages||[]).length?`<div class=lgs>${a.languages.map(l=>`<i title="${lb(l)}">${lc(l)}</i>`).join('')}</div>`:''}</div></a>`;
-const row=(t,s,l,rk,more)=>l.length?`<section class="w rv"><div class=sh><div><h2>${t}</h2><p>${s}</p></div>${more?`<a class=ib href="${more}">View all →</a>`:''}</div><div class=rw>${l.map((a,k)=>cd(a,rk?k:null,k)).join('')}</div></section>`:'';
+const row=(t,s,l,rk,more,sectionClass='rv')=>l.length?`<section class="w ${sectionClass}"><div class=sh><div><h2>${t}</h2><p>${s}</p></div>${more?`<a class=ib href="${more}">View all →</a>`:''}</div><div class=rw>${l.map((a,k)=>cd(a,rk?k:null,k)).join('')}</div></section>`:'';
 const wd=t=>String(t).split(' ').map((w,j)=>`<span class=wd>${[...w].map((c,i)=>`<span style="--i:${i+j*3}">${esc(c)}</span>`).join('')}</span>`).join(' ');
 const hero=f=>`<section class="hero gb${f[0].empty?' emp':''}" onmouseenter="hp=1" onmouseleave="hp=0" ontouchstart="hp=1" ontouchend="setTimeout(()=>hp=0,4000)"><i class=orb></i><i class="orb o2"></i>${f.map((a,i)=>`<div class="sl${i?'':' on'}">${a.empty?'':im(a.background||a.poster,'bgi')}<div class=hc><span class=pill>${a.empty?'ANIDUVIA STUDIO':'FEATURED SPOTLIGHT'}</span><h1>${wd(a.title)}</h1>${a.empty?'':`<div class=chips><span class=chip>${a.type}</span><span class=chip>${a.status}</span>${(a.languages||[]).map(l=>`<span class=chip>${lb(l)}</span>`).join('')}${a.dub?'<span class=chip>Aniduvia Dub</span>':''}<span class=chip>★ ${a.rating??'–'}</span></div>`}<p>${esc(a.synopsis)}</p><div class=bs>${a.empty?`${isA()?'<a class=bt href="/admin">＋ Add your first anime</a>':me?'':'<a class=bt onclick="auth(\'up\')">Create free account</a>'}`:`<a class=bt href="/a/${a.id}">▶ Watch Now</a><a class="bt o" href="/a/${a.id}">ⓘ View Details</a>`}</div></div></div>`).join('')}${f.length>1?`<div class=hn><button class=ib onclick=hg(-1)>‹</button><button class=ib onclick=hg(1)>›</button><span id=dt>${f.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join('')}</span></div>`:''}</section>`;
 function hg(d){SFX.swish();const s=document.querySelectorAll('.sl'),t=document.querySelectorAll('#dt i');if(!s.length)return;s[hx].classList.remove('on');t[hx].classList.remove('on');hx=(hx+d+s.length)%s.length;s[hx].classList.add('on');t[hx].classList.add('on')}
@@ -102,31 +102,38 @@ document.querySelectorAll('.fl select').forEach(s=>s.onchange=f);f()}
 function wish(){if(!me){app.innerHTML='<section class=w><h2>Wishlist</h2><p class=mu>Log in to save anime.</p><br><button class=bt onclick=auth()>Log in</button></section>';return}const l=A.filter(a=>W.has(a.id));app.innerHTML=`<section class=w><h2>My Wishlist</h2><br><div class=grid>${l.map((a,k)=>cd(a,null,k)).join('')||'<p class=mu>Nothing saved yet. Tap ♡ on any anime.</p>'}</div></section>`}
 async function tw(id){if(!me)return auth();if(W.has(id)){await sb.from('wishlist').delete().match({user_id:me.id,anime_id:id});W.delete(id)}else{await sb.from('wishlist').insert({user_id:me.id,anime_id:id});W.add(id)}$('#wb').textContent=W.has(id)?'♥ In Wishlist':'♡ Add to Wishlist'}
 /* ---------- animated language picker ---------- */
-let languageTargetId='',languageTargetValue='';
+let languageTargetId='',languageCloseTimer=0;
 function openLanguagePicker(id,value){
-  languageTargetId=id;languageTargetValue=value;
+  languageTargetId=id;
   const sheet=document.getElementById('language-sheet');
   if(!sheet)return;
+  clearTimeout(languageCloseTimer);
   sheet.hidden=false;
-  requestAnimationFrame(()=>sheet.classList.add('open'));
   document.body.classList.add('language-sheet-open');
+  sheet.classList.remove('open');
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{if(!sheet.hidden)sheet.classList.add('open')}));
 }
-function closeLanguagePicker(){
+function closeLanguagePicker(afterClose){
   const sheet=document.getElementById('language-sheet');
   if(!sheet)return;
+  clearTimeout(languageCloseTimer);
   sheet.classList.remove('open');
   document.body.classList.remove('language-sheet-open');
-  setTimeout(()=>{if(!sheet.classList.contains('open'))sheet.hidden=true},280);
+  languageCloseTimer=setTimeout(()=>{
+    if(!sheet.classList.contains('open')){
+      sheet.hidden=true;
+      if(typeof afterClose==='function')afterClose();
+    }
+  },450);
 }
 function chooseAnimeLanguage(value){
   const id=languageTargetId;
-  closeLanguagePicker();
-  if(id)detail(id,value);
+  closeLanguagePicker(()=>{if(id)detail(id,value)});
 }
 /* ---------- detail ---------- */
-async function detail(id,lang=''){const a=A.find(x=>x.id==id);if(!a)return app.innerHTML='<p class=w>Anime not found</p>';const{group,all}=await groupedEpisodes(a),ids=group.map(x=>x.id),langs=[...new Set(all.map(x=>x._audioLanguage))],selected=langs.includes(canonLang(lang))?canonLang(lang):(all[0]?all[0]._audioLanguage:(langs[0]||'')),ep=all.filter(x=>x._audioLanguage===selected),ss=[...new Set(ep.map(x=>x.season||1))],rel=uniqueAnime(A.filter(x=>x.published&&x.id!==a.id&&!ids.includes(x.id)&&(x.genres||[]).some(g=>(a.genres||[]).includes(g)))).slice(0,12);if(!rel.length)rel=uniqueAnime(A.filter(x=>x.published&&x.id!==a.id&&!ids.includes(x.id))).slice(0,12);
+async function detail(id,lang=''){const a=A.find(x=>x.id==id);if(!a)return app.innerHTML='<p class=w>Anime not found</p>';const{group,all}=await groupedEpisodes(a),ids=group.map(x=>x.id),langs=[...new Set(all.map(x=>x._audioLanguage))],selected=langs.includes(canonLang(lang))?canonLang(lang):(all[0]?all[0]._audioLanguage:(langs[0]||'')),ep=all.filter(x=>x._audioLanguage===selected),ss=[...new Set(ep.map(x=>x.season||1))];let rel=uniqueAnime(A.filter(x=>x.published&&x.id!==a.id&&!ids.includes(x.id)&&(x.genres||[]).some(g=>(a.genres||[]).includes(g)))).slice(0,12);if(!rel.length)rel=uniqueAnime(A.filter(x=>x.published&&x.id!==a.id&&!ids.includes(x.id))).slice(0,12);
 app.innerHTML=`<section class=dh>${im(a.background||a.poster,'bgi')}</section><section class="w dt">${im(a.poster,'pst')}<div><h1>${esc(a.title)}</h1><p class=mu>${esc(a.alt_title||'')}</p><div class=chips><span class=chip>${a.type}</span><span class=chip>${a.status}</span>${langs.length?`<button type="button" class="language-chip" onclick="openLanguagePicker('${a.id}','${selected}')"><span class="language-chip-label">LANGUAGE</span><strong>${lb(selected)||'Choose language'}</strong><span class="language-chip-arrow">⌃</span></button>`:''}<span class=chip>★ ${a.rating??'–'}</span>${a.year?`<span class=chip>${a.year}</span>`:''}${a.studio?`<span class=chip>${esc(a.studio)}</span>`:''}${(a.genres||[]).map(g=>`<a class=chip href="/g/${encodeURIComponent(g)}">${esc(g)}</a>`).join('')}</div><p class=sy>${esc(a.synopsis)}</p><div class=bs>${ep[0]?`<a class=bt href="/w/${ep[0].id}">▶ ${a.type=='Movie'?'Watch Movie':'Watch Now'}</a>`:'<span class=chip>Episodes coming soon</span>'}<button class="bt o" id=wb onclick="tw('${a.id}')">${W.has(a.id)?'♥ In Wishlist':'♡ Add to Wishlist'}</button><button class="bt o" onclick=sh()>Share</button></div></div></section>`+
-(a.type=='Series'?ss.map(s=>`<section class=w><h3>Season ${s}</h3>${ep.filter(x=>(x.season||1)==s).map((x,k)=>`<a class=er href="/w/${x.id}">${im(x.thumb||a.background)}<div><b>EP ${Number(x.number)>0?x.number:k+1} · ${esc(x.title)}</b><br><small>${esc(x.duration||'')}</small></div></a>`).join('')}</section>`).join(''):'')+`<section class=w><h3>Comments</h3><div id=cm></div></section>`+row('Related anime','',rel).replace('class="w rv"','class="w related-anime"')+`<div id="language-sheet" class="language-sheet" hidden onclick="closeLanguagePicker()"><section class="language-sheet-panel" role="dialog" aria-modal="true" aria-label="Choose audio language" onclick="event.stopPropagation()"><div class="language-sheet-handle"></div><div class="language-sheet-heading"><div><small>ANIDUVIA AUDIO</small><h2>Choose Language</h2><p>Switch the available audio track</p></div><button type="button" class="language-sheet-close" aria-label="Close" onclick="closeLanguagePicker()">×</button></div><div class="language-carousel" aria-label="Swipe to browse audio languages">${langs.map(l=>`<button type="button" class="language-slide${l==selected?' selected':''}" onclick="chooseAnimeLanguage('${l}')"><span class="language-slide-code">${lc(l)}</span><b>${lb(l)}</b><small>${all.filter(x=>x._audioLanguage==l).length} episodes</small><span class="language-slide-check">${l==selected?'✓':'+'}</span></button>`).join('')}</div><p class="language-carousel-hint">← Swipe to explore languages →</p></section></div>`;seo(a.title,a.synopsis,a.poster,{'@context':'https://schema.org','@type':a.type=='Movie'?'Movie':'TVSeries','name':a.title,'alternateName':a.alt_title||undefined,'description':a.synopsis,'image':a.poster,'genre':a.genres,'datePublished':a.year?String(a.year):undefined});cmt(id,null);requestAnimationFrame(rv)}
+(a.type=='Series'?ss.map(s=>`<section class=w><h3>Season ${s}</h3>${ep.filter(x=>(x.season||1)==s).map((x,k)=>`<a class=er href="/w/${x.id}">${im(x.thumb||a.background)}<div><b>EP ${Number(x.number)>0?x.number:k+1} · ${esc(x.title)}</b><br><small>${esc(x.duration||'')}</small></div></a>`).join('')}</section>`).join(''):'')+`<section class=w><h3>Comments</h3><div id=cm></div></section>`+row('Related anime','',rel,null,null,'related-anime')+`<div id="language-sheet" class="language-sheet" hidden onclick="closeLanguagePicker()"><section class="language-sheet-panel" role="dialog" aria-modal="true" aria-label="Choose audio language" onclick="event.stopPropagation()"><div class="language-sheet-handle"></div><div class="language-sheet-heading"><div><small>ANIDUVIA AUDIO</small><h2>Choose Language</h2><p>Switch the available audio track</p></div><button type="button" class="language-sheet-close" aria-label="Close" onclick="closeLanguagePicker()">×</button></div><div class="language-carousel" aria-label="Swipe to browse audio languages">${langs.map(l=>`<button type="button" class="language-slide${l==selected?' selected':''}" onclick="chooseAnimeLanguage('${l}')"><span class="language-slide-code">${lc(l)}</span><b>${lb(l)}</b><small>${all.filter(x=>x._audioLanguage==l).length} episodes</small><span class="language-slide-check">${l==selected?'✓':'+'}</span></button>`).join('')}</div><p class="language-carousel-hint">← Swipe to explore languages →</p></section></div>`;seo(a.title,a.synopsis,a.poster,{'@context':'https://schema.org','@type':a.type=='Movie'?'Movie':'TVSeries','name':a.title,'alternateName':a.alt_title||undefined,'description':a.synopsis,'image':a.poster,'genre':a.genres,'datePublished':a.year?String(a.year):undefined});cmt(id,null);requestAnimationFrame(rv)}
 /* ---------- comments ---------- */
 const rc=()=>cmt(...cur);
 async function cmt(aid,eid){cur=[aid,eid];let q=sb.from('comments').select('*,profiles(name,avatar)').eq('anime_id',aid);q=eid?q.eq('episode_id',eid):q.is('episode_id',null);const{data}=await q.order('pinned',{ascending:false}).order('created_at',{ascending:false});const d=data||[];
