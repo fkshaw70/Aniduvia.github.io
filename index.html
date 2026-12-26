@@ -294,55 +294,26 @@ img{max-width:100%}
 }
 
 
-/* Immediate skeleton screen while the catalogue/API data loads */
-.sk-home{padding-top:22px}
-.skel{display:block;position:relative;overflow:hidden;background:rgba(184,133,235,.13);border-radius:10px}
-.skel:after{content:"";position:absolute;inset:0;transform:translateX(-100%);background:linear-gradient(90deg,transparent,rgba(220,185,255,.18),transparent);animation:sk-shimmer 1.45s ease-in-out infinite}
-@keyframes sk-shimmer{to{transform:translateX(100%)}}
-.sk-hero{height:clamp(300px,52vw,520px);border-radius:24px;background:linear-gradient(110deg,#211032,#160925 55%,#26103d);position:relative}
-.sk-hero-copy{position:absolute;left:5%;right:5%;bottom:12%;max-width:540px;display:grid;gap:13px}
-.sk-pill{width:125px;height:23px;border-radius:99px}
-.sk-title{width:min(75%,360px);height:45px}
-.sk-line{width:min(90%,470px);height:13px}
-.sk-line.short{width:min(60%,300px)}
-.sk-actions{display:flex;gap:10px;margin-top:5px}
-.sk-actions i{width:118px;height:42px;border-radius:99px}
-.sk-marquee{margin:24px 0 28px;overflow:hidden;color:rgba(220,185,255,.22);font:800 22px var(--d);white-space:nowrap}
-.sk-marquee span{display:inline-block;animation:mqa 32s linear infinite}
-.sk-section{margin:0 0 30px}
-.sk-heading{display:grid;gap:8px;margin-bottom:14px}
-.sk-heading i:first-child{width:190px;height:23px}
-.sk-heading i:last-child{width:130px;height:12px}
-.sk-cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
-.sk-card{min-width:0;display:grid;gap:9px}
-.sk-poster{width:100%;aspect-ratio:2/3;border-radius:15px}
-.sk-card-title{width:82%;height:13px}
-.sk-card-line{width:55%;height:10px}
-#app[aria-busy="true"]{min-height:100vh}
+/* Staged hero entrance: banner first, then copy slides in */
+.sl.on .bgi{animation:bannerReveal 1.05s cubic-bezier(.2,.8,.2,1) both}
+@keyframes bannerReveal{from{opacity:.45;transform:scale(1.12) translateX(22px);filter:blur(8px)}to{opacity:1;transform:scale(1) translateX(0);filter:blur(0)}}
+.sl.on .hc h1{animation:slideCopy .72s .48s cubic-bezier(.2,.8,.2,1) both}
+.hc>:not(h1){opacity:0;transform:translateX(-28px)}
+.sl.on .hc>:not(h1){animation:slideCopy .65s .78s cubic-bezier(.2,.8,.2,1) both}
+.sl.on .hc>:nth-child(4){animation-delay:.94s}
+.sl.on .hc>:nth-child(5){animation-delay:1.08s}
+@keyframes slideCopy{to{opacity:1;transform:translateX(0)}}
 #sp{background:rgba(16,5,30,.86)}
-@media(max-width:600px){
- .sk-home{padding-top:16px}
- .sk-hero{height:clamp(250px,74vw,390px);border-radius:18px}
- .sk-hero-copy{bottom:9%;gap:10px}
- .sk-title{height:31px}
- .sk-cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 10px}
- .sk-section{margin-bottom:25px}
- .sk-marquee{font-size:18px;margin:19px 0 22px}
+@media(prefers-reduced-motion:reduce){
+ .sl.on .bgi,.sl.on .hc h1,.sl.on .hc>:not(h1){animation:none!important;opacity:1;transform:none;filter:none}
 }
-@media(prefers-reduced-motion:reduce){.skel:after{display:none}}
-
 </style></head><body>
 <noscript><h1>ANIDUVIA</h1><p>Watch anime series and movies online. Please enable JavaScript to use this site.</p></noscript><canvas id=bg></canvas><div id=sp><img src="/logo.png" alt=""><i></i><b></b></div><div id=wipe></div>
 <header><a href="/"><img class=logo src="/logo.png" alt=ANIDUVIA></a>
 <nav><a href="/">Home</a><a href="/s/">Browse</a><a href="/t/Movie">Movies</a><a href="/t/Series">Series</a><a href="/wish">Wishlist</a></nav>
 <div class=sp></div><div class=sbox><input id=q placeholder="Search anime…" autocomplete=off><div class=sg></div></div>
 <button class=ib id=sf title="Sound effects">🔊</button><button class=ib id=pb></button><button class="ib hm" onclick="$('#dr').classList.toggle('on')">☰</button></header>
-<div id=pm class=pm></div><div id=dr></div><main id=app aria-busy="true"><section class="w sk-home" aria-label="Loading ANIDUVIA">
-<div class="sk-hero"><div class="sk-hero-copy"><i class="skel sk-pill"></i><i class="skel sk-title"></i><i class="skel sk-line"></i><i class="skel sk-line short"></i><div class="sk-actions"><i class="skel"></i><i class="skel"></i></div></div></div>
-<div class="sk-marquee"><span>ANIDUVIA ✦ ANIDUVIA ✦ ANIDUVIA ✦ ANIDUVIA ✦</span></div>
-<section class="sk-section"><div class="sk-heading"><i class="skel"></i><i class="skel"></i></div><div class="sk-cards"><div class="sk-card"><i class="skel sk-poster"></i><i class="skel sk-card-title"></i><i class="skel sk-card-line"></i></div><div class="sk-card"><i class="skel sk-poster"></i><i class="skel sk-card-title"></i><i class="skel sk-card-line"></i></div><div class="sk-card"><i class="skel sk-poster"></i><i class="skel sk-card-title"></i><i class="skel sk-card-line"></i></div><div class="sk-card"><i class="skel sk-poster"></i><i class="skel sk-card-title"></i><i class="skel sk-card-line"></i></div></div></section>
-<section class="sk-section"><div class="sk-heading"><i class="skel"></i><i class="skel"></i></div><div class="sk-cards"><div class="sk-card"><i class="skel sk-poster"></i><i class="skel sk-card-title"></i><i class="skel sk-card-line"></i></div><div class="sk-card"><i class="skel sk-poster"></i><i class="skel sk-card-title"></i><i class="skel sk-card-line"></i></div><div class="sk-card"><i class="skel sk-poster"></i><i class="skel sk-card-title"></i><i class="skel sk-card-line"></i></div><div class="sk-card"><i class="skel sk-poster"></i><i class="skel sk-card-title"></i><i class="skel sk-card-line"></i></div></div></section>
-</section></main><footer id=ft></footer><div id=md></div><div id=ts></div>
+<div id=pm class=pm></div><div id=dr></div><main id=app></main><footer id=ft></footer><div id=md></div><div id=ts></div>
 <script>
 const C={URL:'https://azytoysvvbkxyyaclcpi.supabase.co',KEY:'sb_publishable_ahRcqgM4Nql8Jv2OSdyKAw_-7Uv4lM0',GOOGLE:true,SITE:'https://aniduvia.pages.dev/',MAXMB:50,L:{yt:'https://youtube.com/@aniduvia',ig:'https://www.instagram.com/aniduvia_studio?dmpr=MWRzamNqZnV6dW1pbw==',tg:'https://t.me/aniduvia_studio'}};
 const sb=supabase.createClient(C.URL,C.KEY),$=s=>document.querySelector(s),app=$('#app');
