@@ -210,5 +210,33 @@ const url=await upv(f,'videos',p=>{b.style.width=(p*100)+'%';s.textContent='Uplo
 catch(e){s.textContent='＋ Tap to choose video';b.style.width=0;toast('Upload failed: '+e.message)}}
 async function sk(i){const f=i.files[0];if(!f)return;const l=i.closest('.pk'),s=l.querySelector('span');try{let t=await f.text();if(!/^\s*WEBVTT/.test(t))t='WEBVTT\n\n'+t.replace(/(\d+:\d+:\d+),(\d+)/g,'$1.$2');const p=`subs/${Date.now()}.vtt`,r=await sb.storage.from('media').upload(p,new Blob([t],{type:'text/vtt'}),{contentType:'text/vtt'});if(r.error)throw r.error;l.querySelector('[data-f=subtitle_url]').value=sb.storage.from('media').getPublicUrl(p).data.publicUrl;s.textContent='✓ Subtitles added. Tap to replace'}catch(e){toast('Subtitle upload failed: '+e.message)}}
 /* ---------- boot ---------- */
-(async()=>{if(location.hash.startsWith('/'))history.replaceState({},'',location.hash.slice(1));await loadA();const{data:{session}}=await sb.auth.getSession();await setU(session);sb.auth.onAuthStateChange((ev,s)=>{if(ev=='PASSWORD_RECOVERY'){go('/me');toast('Set your new password below')}if((s?.user?.id||0)!=(me?.id||0))setU(s).then(R)});await R();requestAnimationFrame(()=>{app.classList.add('page-enter');const sp=$('#sp');if(sp){sp.classList.add('leaving');sp.addEventListener('animationend',()=>sp.remove(),{once:true})}})})();
+(async()=>{
+  const sp=$('#sp');
+  if(location.hash.startsWith('/'))history.replaceState({},'',location.hash.slice(1));
+  try{await loadA()}catch(e){console.error('ANIDUVIA data startup:',e)}
+  try{
+    const{data:{session}}=await sb.auth.getSession();
+    await setU(session);
+  }catch(e){console.error('ANIDUVIA auth startup:',e);try{await setU(null)}catch(_){}}
+  try{
+    sb.auth.onAuthStateChange((ev,s)=>{
+      if(ev=='PASSWORD_RECOVERY'){go('/me');toast('Set your new password below')}
+      if((s?.user?.id||0)!=(me?.id||0))setU(s).then(R).catch(e=>console.error('ANIDUVIA auth update:',e))
+    });
+  }catch(e){console.error('ANIDUVIA auth listener:',e)}
+  try{await R()}catch(e){
+    console.error('ANIDUVIA render startup:',e);
+    app.innerHTML='<section class="w"><h2>ANIDUVIA</h2><p>We could not load the page. Please check your connection and refresh.</p><button class="bt" onclick="location.reload()">Refresh</button></section>';
+  }finally{
+    requestAnimationFrame(()=>{
+      app.classList.add('page-enter');
+      if(sp){
+        const removeSplash=()=>{if(sp.isConnected)sp.remove()};
+        sp.classList.add('leaving');
+        sp.addEventListener('animationend',removeSplash,{once:true});
+        setTimeout(removeSplash,1800);
+      }
+    });
+  }
+})();
 </script></body></html>
