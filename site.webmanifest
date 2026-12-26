@@ -19,12 +19,6 @@
       "sizes": "180x180",
       "type": "image/png",
       "purpose": "any"
-    },
-    {
-      "src": "/favicons.bin",
-      "sizes": "96x96",
-      "type": "image/png",
-      "purpose": "any"
     }
   ]
 }
