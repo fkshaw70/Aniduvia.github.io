@@ -1,12 +1,12 @@
 {
   "name": "ANIDUVIA",
   "short_name": "ANIDUVIA",
-  "description": "Watch anime series and movies online on ANIDUVIA.",
+  "description": "Discover anime series and movies on ANIDUVIA.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
-  "background_color": "#07060C",
-  "theme_color": "#07060C",
+  "background_color": "#10051e",
+  "theme_color": "#10051e",
   "icons": [
     {
       "src": "/favicon-96x96.png",
@@ -15,8 +15,8 @@
       "purpose": "any"
     },
     {
-      "src": "/logo.png",
-      "sizes": "1254x1254",
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
       "type": "image/png",
       "purpose": "any"
     }
