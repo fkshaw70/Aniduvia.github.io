@@ -109,3 +109,43 @@ footer{padding:20px 4% 60px;text-align:center;color:var(--t2)}.soc{display:flex;
 .hero.emp{height:min(58vh,460px)}.emp .hc{bottom:50px}footer h3{margin:0 0 4px}.bar{height:6px;border-radius:9px;background:#26242f;overflow:hidden}.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--p),var(--s));transition:.2s}.pkb.vid{min-height:96px}
 @media(min-width:900px){nav{display:flex}.hm{display:none}.sbox{display:block}.dt{grid-template-columns:210px 1fr}.dh{height:56vh}.stg{grid-template-columns:repeat(4,1fr)}}
 @media(prefers-reduced-motion:reduce){*,:before,:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+
+/* Anime detail language selector: restore a compact, clearly-shaped pill. */
+.language-chip{
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:8px!important;
+  width:max-content!important;
+  min-height:36px!important;
+  padding:6px 12px!important;
+  border:1px solid rgba(241,45,145,.58)!important;
+  border-radius:999px!important;
+  background:linear-gradient(135deg,rgba(135,59,255,.25),rgba(241,45,145,.20))!important;
+  color:#f4eaff!important;
+  font-size:12px!important;
+  font-weight:800!important;
+  line-height:1.2!important;
+  box-shadow:0 4px 16px rgba(135,59,255,.16)!important;
+}
+.language-chip select{
+  display:inline-block!important;
+  width:auto!important;
+  max-width:min(220px,52vw)!important;
+  min-height:25px!important;
+  margin:0!important;
+  padding:3px 22px 3px 8px!important;
+  border:1px solid rgba(255,255,255,.22)!important;
+  border-radius:999px!important;
+  background:#171020!important;
+  color:#fff!important;
+  font:700 12px 'Plus Jakarta Sans',sans-serif!important;
+  color-scheme:dark;
+  cursor:pointer;
+}
+.language-chip select option{background:#100e18!important;color:#fff!important}
+.dt{color:#fff}
+.dt h1,.dt h2,.dt h3,.dt p,.dt small{color:inherit}
+.dh{display:block;position:relative;overflow:hidden}
+.dh .bgi{display:block;width:100%;height:100%;object-fit:cover}
