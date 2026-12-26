@@ -307,7 +307,9 @@ img{max-width:100%}
 /* Smooth loading exit and homepage reveal */
 #sp{animation:none!important;will-change:opacity,transform,filter}
 #sp.leaving{animation:splashExit .7s cubic-bezier(.22,.8,.25,1) forwards!important;pointer-events:none}
-@keyframes splashExit{0%{opacity:1;transform:scale(1);filter:blur(0)}65%{opacity:.35;transform:scale(1.035);filter:blur(3px)}100%{opacity:0;transform:scale(1.08);filter:blur(10px);visibility:hidden}}
+@keyframes splashExit{0%{opacity:1;transform:scale(1);filter:blur(0)}65%{opacity:.42;transform:scale(.94);filter:blur(2px)}100%{opacity:0;transform:scale(.86);filter:blur(8px);visibility:hidden}}
+#sp img{animation:logoZoomOut 1.45s cubic-bezier(.2,.75,.25,1) both}
+@keyframes logoZoomOut{0%{opacity:.65;transform:scale(1.22);filter:blur(5px)}100%{opacity:1;transform:scale(1);filter:blur(0)}}
 #app.page-enter{animation:homePageEnter .85s cubic-bezier(.2,.8,.2,1) both;transform-origin:50% 20%}
 @keyframes homePageEnter{from{opacity:0;transform:translateY(22px) scale(.985);filter:blur(6px)}to{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}}
 @media(prefers-reduced-motion:reduce){
