@@ -162,10 +162,11 @@ footer{padding:20px 4% 60px;text-align:center;color:var(--t2)}.soc{display:flex;
 
 /* Neon-purple language badge backgrounds. */
 .lgs i{background:linear-gradient(0deg,rgba(20,0,38,.40),rgba(20,0,38,.40)),linear-gradient(135deg,var(--p),var(--s))!important;border-color:rgba(150,105,190,.62)!important;color:#fff!important;box-shadow:0 2px 8px rgba(65,0,105,.28),inset 0 1px 0 rgba(255,255,255,.10)!important;text-shadow:0 1px 4px rgba(0,0,0,.38)}
-/* Related anime must not depend on the scroll-reveal observer after a language switch. */
+/* Keep related anime visible after every audio-language rerender. */
 .related-anime{display:block!important;opacity:1!important;visibility:visible!important;transform:none!important;}
-.related-anime .rw,.related-anime .card,.related-anime .card img,.related-anime .card .ct,.related-anime .card .rt,.related-anime .card .lgs{opacity:1!important;visibility:visible!important;}
-.related-anime .card{display:block!important;animation:none!important;transform:none!important;}
+.related-anime .rw{display:flex!important;overflow-x:auto!important;opacity:1!important;visibility:visible!important;}
+.related-anime .rw .card{display:block!important;flex:0 0 clamp(150px,42vw,215px)!important;min-width:0!important;opacity:1!important;visibility:visible!important;animation:none!important;transform:none!important;}
+.related-anime .card img,.related-anime .card .ct,.related-anime .card .rt,.related-anime .card .lgs{opacity:1!important;visibility:visible!important;}
 
 
 /* Premium bottom-up audio language picker. */
@@ -197,10 +198,11 @@ footer{padding:20px 4% 60px;text-align:center;color:var(--t2)}.soc{display:flex;
   backdrop-filter:blur(0);
   -webkit-backdrop-filter:blur(0);
   opacity:0;visibility:hidden;
-  transition:opacity .26s ease,background .26s ease,backdrop-filter .26s ease,visibility .26s;
+  transition:opacity .26s ease,background .26s ease,backdrop-filter .26s ease,visibility 0s linear .42s;
 }
 .language-sheet.open{
   opacity:1;visibility:visible;
+  transition:opacity .26s ease,background .26s ease,backdrop-filter .26s ease,visibility 0s;
   background:rgba(3,2,8,.72);
   backdrop-filter:blur(9px);
   -webkit-backdrop-filter:blur(9px);
