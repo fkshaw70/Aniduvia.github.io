@@ -304,6 +304,12 @@ img{max-width:100%}
 .sl.on .hc>:nth-child(5){animation-delay:1.08s}
 @keyframes slideCopy{to{opacity:1;transform:translateX(0)}}
 #sp{background:#10051e!important;opacity:1;isolation:isolate}
+/* Smooth loading exit and homepage reveal */
+#sp{animation:none!important;will-change:opacity,transform,filter}
+#sp.leaving{animation:splashExit .7s cubic-bezier(.22,.8,.25,1) forwards!important;pointer-events:none}
+@keyframes splashExit{0%{opacity:1;transform:scale(1);filter:blur(0)}65%{opacity:.35;transform:scale(1.035);filter:blur(3px)}100%{opacity:0;transform:scale(1.08);filter:blur(10px);visibility:hidden}}
+#app.page-enter{animation:homePageEnter .85s cubic-bezier(.2,.8,.2,1) both;transform-origin:50% 20%}
+@keyframes homePageEnter{from{opacity:0;transform:translateY(22px) scale(.985);filter:blur(6px)}to{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}}
 @media(prefers-reduced-motion:reduce){
  .sl.on .bgi,.sl.on .hc h1,.sl.on .hc>:not(h1){animation:none!important;opacity:1;transform:none;filter:none}
 }
@@ -493,5 +499,5 @@ const url=await upv(f,'videos',p=>{b.style.width=(p*100)+'%';s.textContent='Uplo
 catch(e){s.textContent='＋ Tap to choose video';b.style.width=0;toast('Upload failed: '+e.message)}}
 async function sk(i){const f=i.files[0];if(!f)return;const l=i.closest('.pk'),s=l.querySelector('span');try{let t=await f.text();if(!/^\s*WEBVTT/.test(t))t='WEBVTT\n\n'+t.replace(/(\d+:\d+:\d+),(\d+)/g,'$1.$2');const p=`subs/${Date.now()}.vtt`,r=await sb.storage.from('media').upload(p,new Blob([t],{type:'text/vtt'}),{contentType:'text/vtt'});if(r.error)throw r.error;l.querySelector('[data-f=subtitle_url]').value=sb.storage.from('media').getPublicUrl(p).data.publicUrl;s.textContent='✓ Subtitles added. Tap to replace'}catch(e){toast('Subtitle upload failed: '+e.message)}}
 /* ---------- boot ---------- */
-(async()=>{if(location.hash.startsWith('/'))history.replaceState({},'',location.hash.slice(1));setTimeout(()=>$('#sp')?.remove(),1700);await loadA();const{data:{session}}=await sb.auth.getSession();await setU(session);sb.auth.onAuthStateChange((ev,s)=>{if(ev=='PASSWORD_RECOVERY'){go('/me');toast('Set your new password below')}if((s?.user?.id||0)!=(me?.id||0))setU(s).then(R)});R()})();
+(async()=>{if(location.hash.startsWith('/'))history.replaceState({},'',location.hash.slice(1));await loadA();const{data:{session}}=await sb.auth.getSession();await setU(session);sb.auth.onAuthStateChange((ev,s)=>{if(ev=='PASSWORD_RECOVERY'){go('/me');toast('Set your new password below')}if((s?.user?.id||0)!=(me?.id||0))setU(s).then(R)});await R();requestAnimationFrame(()=>{app.classList.add('page-enter');const sp=$('#sp');if(sp){sp.classList.add('leaving');sp.addEventListener('animationend',()=>sp.remove(),{once:true})}})})();
 </script></body></html>
