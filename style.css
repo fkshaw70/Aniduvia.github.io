@@ -161,7 +161,7 @@ footer{padding:20px 4% 60px;text-align:center;color:var(--t2)}.soc{display:flex;
 
 
 /* Neon-purple language badge backgrounds. */
-.lgs i{background:linear-gradient(135deg,#31004f 0%,#26003f 52%,#19002d 100%)!important;border-color:rgba(139,65,190,.78)!important;color:#f5eaff!important;box-shadow:0 0 5px rgba(112,35,165,.38),0 0 11px rgba(76,0,125,.25),inset 0 1px 0 rgba(255,255,255,.12)!important;text-shadow:0 0 5px rgba(210,170,255,.28)}
+.lgs i{background:linear-gradient(135deg,var(--p),var(--s))!important;border-color:color-mix(in srgb,var(--p) 72%,white 28%)!important;color:#fff!important;box-shadow:0 2px 10px color-mix(in srgb,var(--p) 35%,transparent)!important;text-shadow:0 1px 4px rgba(0,0,0,.28)}
 /* Related anime must not depend on the scroll-reveal observer after a language switch. */
 .related-anime{opacity:1!important;visibility:visible!important;transform:none!important;}
 .related-anime .card{opacity:1!important;visibility:visible!important;}
