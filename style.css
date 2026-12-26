@@ -158,3 +158,10 @@ footer{padding:20px 4% 60px;text-align:center;color:var(--t2)}.soc{display:flex;
 .language-chip{display:inline-flex!important;align-items:center!important;gap:9px!important;width:max-content!important;min-height:40px!important;padding:6px 9px 6px 12px!important;border:1px solid rgba(241,45,145,.62)!important;border-radius:11px!important;background:linear-gradient(135deg,rgba(135,59,255,.25),rgba(241,45,145,.18))!important;color:#f4eaff!important;font-size:10px!important;font-weight:800!important;letter-spacing:.09em!important;box-shadow:0 4px 16px rgba(135,59,255,.16)!important}
 .language-chip select{display:inline-block!important;width:auto!important;max-width:min(230px,58vw)!important;min-height:29px!important;margin:0!important;padding:4px 25px 4px 9px!important;border:1px solid rgba(255,255,255,.22)!important;border-radius:7px!important;background:#171020!important;color:#fff!important;font:700 12px 'Plus Jakarta Sans',sans-serif!important;color-scheme:dark;cursor:pointer}
 .language-chip select option{background:#100e18!important;color:#fff!important}
+
+
+/* Neon-purple language badge backgrounds. */
+.lgs i{background:linear-gradient(135deg,#a100ff 0%,#7200ff 48%,#4b00d4 100%)!important;border-color:rgba(190,120,255,.95)!important;color:#fff!important;box-shadow:0 0 7px rgba(155,45,255,.75),0 0 17px rgba(110,0,255,.48),inset 0 1px 0 rgba(255,255,255,.24)!important;text-shadow:0 0 7px rgba(255,255,255,.45)}
+/* Related anime must not depend on the scroll-reveal observer after a language switch. */
+.related-anime{opacity:1!important;visibility:visible!important;transform:none!important;}
+.related-anime .card{opacity:1!important;visibility:visible!important;}
