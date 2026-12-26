@@ -199,6 +199,100 @@ header{padding:12px 4%;background:rgba(10,4,20,.88);backdrop-filter:blur(18px);b
 /* Admin permission diagnostics + player touch fixes */
 .er{cursor:pointer;position:relative;z-index:2}.er img{pointer-events:none}.er>div{min-width:0}.pw video{display:block;width:100%;height:100%;object-fit:contain;background:#000}.pw iframe{display:block;width:100%;height:100%;border:0}.pw .shield{pointer-events:none}.ctl,.ctl button,.ctl input{touch-action:manipulation}.er,.bt,.cb{touch-action:manipulation}
 @media(max-width:600px){.er{padding:10px;gap:12px}.er img{width:90px;height:62px;object-fit:cover}.er b{font-size:14px}.pw{min-height:220px}}
+
+/* ---------- ANIDUVIA: clean streaming UI + permanent neon-purple canvas ---------- */
+:root{
+  color-scheme:dark;
+  --bg:#10051e;
+  --card:#1b1029;
+  --p:#b45cff;
+  --s:#7c3aed;
+  --t2:#c0b3d1;
+  --b:rgba(210,170,255,.13);
+}
+html{
+  min-height:100%;
+  background:#10051e!important;
+  color-scheme:dark;
+  overscroll-behavior-y:none;
+}
+body{
+  min-height:100vh;
+  min-height:100dvh;
+  background-color:#10051e!important;
+  background-image:linear-gradient(180deg,#17082a 0%,#10051e 48%,#130620 100%)!important;
+  background-repeat:no-repeat;
+  background-size:100% 100%;
+  color:#f8f4ff;
+  overscroll-behavior-y:none;
+}
+body:before,body:after,#bg{display:none!important}
+header{
+  background:#160925!important;
+  border-bottom:1px solid rgba(180,110,255,.18);
+  backdrop-filter:none!important;
+  -webkit-backdrop-filter:none!important;
+}
+.pm,#dr,.sg{
+  background:#1b1029!important;
+  backdrop-filter:none!important;
+  -webkit-backdrop-filter:none!important;
+  border-color:var(--b);
+}
+.w{max-width:1500px;padding-top:24px;padding-bottom:24px}
+.sh{margin-bottom:14px}
+.sh h2,.w h2{letter-spacing:-.025em}
+.rw{gap:14px;padding:4px 0 14px;scroll-behavior:auto;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+.card{
+  border:1px solid rgba(210,170,255,.12);
+  border-radius:16px;
+  background:#1b1029;
+  box-shadow:none!important;
+  animation:none!important;
+  transition:border-color .18s ease;
+}
+.card:after{display:none!important}
+.card:hover{border-color:rgba(180,92,255,.55);box-shadow:none!important}
+.card img{background:#211333}
+.ct{background:linear-gradient(180deg,transparent,rgba(12,4,22,.96))}
+.rt{backdrop-filter:none!important}
+.hero{
+  border:1px solid rgba(180,110,255,.2);
+  box-shadow:none;
+}
+.hero .orb{display:none!important}
+.hero .sl{transition:opacity .35s ease}
+.hero .sl .bgi{transform:none!important;transition:none!important}
+.hero .sl:after{
+  background:linear-gradient(90deg,rgba(12,4,22,.9),rgba(12,4,22,.22)),linear-gradient(0deg,#10051e,transparent 60%);
+}
+.bt{
+  background:linear-gradient(115deg,#9d4edd,#7c3aed);
+  box-shadow:none!important;
+  transition:background-color .16s ease,border-color .16s ease;
+}
+.bt:after{display:none!important;animation:none!important}
+.bt:hover,.ib:hover{transform:none!important;box-shadow:none!important}
+.ib{backdrop-filter:none!important;transition:background-color .16s ease,border-color .16s ease}
+.gb:before{display:none!important;animation:none!important}
+.mq div{animation:none!important}
+.rv{transition:opacity .3s ease,transform .3s ease}
+.er{transition:border-color .16s ease}
+.er:hover{transform:none!important}
+input,select,textarea{color-scheme:dark}
+img{max-width:100%}
+@media(max-width:600px){
+  html,body{background-color:#10051e!important}
+  body{background-image:linear-gradient(180deg,#17082a 0%,#10051e 52%,#130620 100%)!important}
+  .w{padding-top:20px;padding-bottom:20px}
+  .rw{gap:11px}
+  .card{border-radius:14px}
+  .hero{box-shadow:none!important}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}
+}
+
 </style></head><body>
 <noscript><h1>ANIDUVIA</h1><p>Watch anime series and movies online. Please enable JavaScript to use this site.</p></noscript><canvas id=bg></canvas><div id=sp><img src="/logo.png" alt=""><i></i><b></b></div><div id=wipe></div>
 <header><a href="/"><img class=logo src="/logo.png" alt=ANIDUVIA></a>
