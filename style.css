@@ -314,3 +314,12 @@ body.language-sheet-open{overflow:hidden}
 }
 .language-slide.selected .language-slide-check{background:#a879ff;border-color:#a879ff;color:#170d24}
 .language-carousel-hint{text-align:center;font-size:10px!important;letter-spacing:.04em;color:#92889f!important;margin:2px 0 0}
+
+
+/* Global layout guard: prevent legacy particle canvases and scroll anchoring from creating a blank first viewport. */
+html,body{min-height:100%;overflow-anchor:none}
+body{position:relative}
+body>canvas,body>.particle-layer,body>#particles,body>#starfield{display:none!important;visibility:hidden!important;pointer-events:none!important}
+body>header{position:sticky!important;top:0!important;z-index:100!important}
+#app{display:block!important;min-height:0!important;margin:0!important;padding:0!important;overflow-anchor:none}
+#app>.w:first-child{margin-top:0!important}
