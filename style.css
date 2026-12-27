@@ -333,7 +333,7 @@ body>header{position:sticky!important;top:0!important;z-index:100!important}
 
 
 /* ANIDUVIA episode player: clean video-first layout */
-.pw{position:relative;width:100%;max-width:none;aspect-ratio:16/9;margin:0 auto;background:#000;border:0;border-radius:0;overflow:hidden;box-shadow:none;touch-action:manipulation;container-type:inline-size}
+.pw{position:relative;width:100%;max-width:none;aspect-ratio:16/10;margin:0 auto;background:#000;border:0;border-radius:0;overflow:hidden;box-shadow:none;touch-action:manipulation;container-type:inline-size}
 .pw:before{display:none!important}
 .pw video{width:100%;height:100%;object-fit:contain;display:block;background:#000;pointer-events:none}
 .pw iframe{width:100%;height:100%;border:0;display:block;background:#000}
@@ -373,7 +373,7 @@ body>header{position:sticky!important;top:0!important;z-index:100!important}
 .pw:fullscreen .ctop,.pw.fakefs .ctop{padding-left:max(14px,env(safe-area-inset-left));padding-right:max(14px,env(safe-area-inset-right))}
 .pw:fullscreen .cbot,.pw.fakefs .cbot{padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right));padding-bottom:max(8px,env(safe-area-inset-bottom))}
 @media(max-width:600px){
- .pw{width:100%;aspect-ratio:16/9;border-radius:0}
+ .pw{width:100%;aspect-ratio:16/10;border-radius:0}
  .ctop{min-height:34px;padding:6px 8px;font-size:11px}
  .ctop .xb{width:30px;height:30px}
  .cmid{gap:clamp(12px,4vw,25px)}
