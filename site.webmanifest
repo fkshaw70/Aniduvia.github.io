@@ -1,6 +1,6 @@
 {
-  "name": "ANIDUVIA",
-  "short_name": "ANIDUVIA",
+  "name": "Aniduvia",
+  "short_name": "Aniduvia",
   "description": "Discover anime series and movies on ANIDUVIA.",
   "start_url": "/",
   "scope": "/",
@@ -20,5 +20,6 @@
       "type": "image/png",
       "purpose": "any"
     }
-  ]
+  ],
+  "sitename": "Aniduvia"
 }
