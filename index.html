@@ -244,7 +244,7 @@ function adminSearch(){
  const q=($('#admin-search')?.value||'').toLowerCase().trim();
  document.querySelectorAll('[data-admin-title]').forEach(el=>el.hidden=!el.dataset.adminTitle.toLowerCase().includes(q));
 }
-async async function adminSaveSettings(){
+async function adminSaveSettings(){
  if(!isA())return toast('Admin permission required');
  const val=id=>document.getElementById(id);
  const next={...siteSettings,announcement_enabled:val('set-announcement-enabled').checked,announcement_text:val('set-announcement-text').value.trim().slice(0,180),accent_color:cleanHex(val('set-accent').value,defaultSiteSettings.accent_color),secondary_color:cleanHex(val('set-secondary').value,defaultSiteSettings.secondary_color)};
