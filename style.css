@@ -3,7 +3,7 @@
 *{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
 body{background:var(--bg);color:#fff;font:400 15px system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;overflow-x:hidden}
 a{color:inherit;text-decoration:none;cursor:pointer}button,input,select,textarea{font:inherit;color:inherit}
-#sp{position:fixed;inset:0;z-index:99;background:#000;display:grid;place-items:center;align-content:center;gap:20px;animation:out .25s forwards}
+#sp{position:fixed;inset:0;z-index:99;background:#000;display:grid;place-items:center;align-content:center;gap:20px}#sp.leaving{animation:out .25s forwards}
 #sp img{display:none}#sp strong{font:800 24px system-ui,sans-serif;letter-spacing:.16em;color:#fff}
 #sp i{position:absolute;width:min(60vw,320px);aspect-ratio:1;border-radius:50%;border:2px solid transparent;border-top-color:var(--p);border-right-color:var(--s);animation:rot 1.2s linear infinite}
 #sp b{width:min(50vw,220px);height:3px;border-radius:9px;background:#222;overflow:hidden;position:relative}#sp b:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--s),var(--p));animation:ld 1.8s ease-out forwards}
@@ -135,7 +135,7 @@ footer{padding:20px 4% 60px;text-align:center;color:var(--t2)}.soc{display:flex;
   border-radius:999px!important;
   background:#171020!important;
   color:#fff!important;
-  font:700 12px 'Plus Jakarta Sans',sans-serif!important;
+  font:700 12px system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif!important;
   color-scheme:dark;
   cursor:pointer;
 }
@@ -148,10 +148,10 @@ footer{padding:20px 4% 60px;text-align:center;color:var(--t2)}.soc{display:flex;
 
 /* Language badges: separate compact rounded rectangles instead of merged text. */
 .lgs{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:7px}
-.lgs i{display:inline-flex;align-items:center;justify-content:center;min-width:30px;min-height:23px;padding:3px 7px;border:1px solid rgba(171,104,255,.48);border-radius:7px;background:linear-gradient(135deg,rgba(135,59,255,.24),hsl(264 100% 77% / .18));color:#f5eaff;font:800 10px/1 'Plus Jakarta Sans',sans-serif;font-style:normal;letter-spacing:.04em;box-shadow:0 2px 8px rgba(135,59,255,.12)}
+.lgs i{display:inline-flex;align-items:center;justify-content:center;min-width:30px;min-height:23px;padding:3px 7px;border:1px solid rgba(171,104,255,.48);border-radius:7px;background:linear-gradient(135deg,rgba(135,59,255,.24),hsl(264 100% 77% / .18));color:#f5eaff;font:800 10px/1 system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-style:normal;letter-spacing:.04em;box-shadow:0 2px 8px rgba(135,59,255,.12)}
 /* Detail-page language picker: rectangular, legible control. */
 .language-chip{display:inline-flex!important;align-items:center!important;gap:9px!important;width:max-content!important;min-height:40px!important;padding:6px 9px 6px 12px!important;border:1px solid rgba(241,45,145,.62)!important;border-radius:11px!important;background:linear-gradient(135deg,rgba(135,59,255,.25),rgba(241,45,145,.18))!important;color:#f4eaff!important;font-size:10px!important;font-weight:800!important;letter-spacing:.09em!important;box-shadow:0 4px 16px rgba(135,59,255,.16)!important}
-.language-chip select{display:inline-block!important;width:auto!important;max-width:min(230px,58vw)!important;min-height:29px!important;margin:0!important;padding:4px 25px 4px 9px!important;border:1px solid rgba(255,255,255,.22)!important;border-radius:7px!important;background:#171020!important;color:#fff!important;font:700 12px 'Plus Jakarta Sans',sans-serif!important;color-scheme:dark;cursor:pointer}
+.language-chip select{display:inline-block!important;width:auto!important;max-width:min(230px,58vw)!important;min-height:29px!important;margin:0!important;padding:4px 25px 4px 9px!important;border:1px solid rgba(255,255,255,.22)!important;border-radius:7px!important;background:#171020!important;color:#fff!important;font:700 12px system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif!important;color-scheme:dark;cursor:pointer}
 .language-chip select option{background:#100e18!important;color:#fff!important}
 
 
@@ -182,7 +182,7 @@ footer{padding:20px 4% 60px;text-align:center;color:var(--t2)}.soc{display:flex;
 }
 .language-chip:active{transform:scale(.97)!important}
 .language-chip-label{font-size:9px!important;letter-spacing:.12em!important;color:#c9b3ff!important}
-.language-chip strong{font:700 12px 'Plus Jakarta Sans',sans-serif!important;white-space:nowrap}
+.language-chip strong{font:700 12px system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif!important;white-space:nowrap}
 .language-chip-arrow{font-size:18px!important;line-height:1!important;color:#c9a8ff!important;transform:translateY(2px)}
 .language-sheet[hidden]{display:none!important}
 .language-sheet{
@@ -237,7 +237,7 @@ footer{padding:20px 4% 60px;text-align:center;color:var(--t2)}.soc{display:flex;
   width:40px;height:40px;flex:none;display:grid;place-items:center;
   border-radius:11px;background:rgba(135,59,255,.18);
   border:1px solid rgba(165,116,255,.2);
-  color:#d9c4ff;font:800 12px 'Plus Jakarta Sans',sans-serif;
+  color:#d9c4ff;font:800 12px system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
 }
 .language-option-copy{display:flex;flex:1;min-width:0;flex-direction:column;gap:3px}
 .language-option-copy b{font-size:13px;font-weight:700}
@@ -292,9 +292,9 @@ body.language-sheet-open{overflow:hidden}
   border-radius:13px;
   background:rgba(135,59,255,.19);
   border:1px solid rgba(165,116,255,.25);
-  color:#d9c4ff;font:800 13px 'Plus Jakarta Sans',sans-serif;
+  color:#d9c4ff;font:800 13px system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
 }
-.language-slide b{font:700 13px 'Plus Jakarta Sans',sans-serif;white-space:nowrap}
+.language-slide b{font:700 13px system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;white-space:nowrap}
 .language-slide small{font-size:10px;color:#aaa3b8}
 .language-slide-check{
   position:absolute;top:12px;right:12px;
