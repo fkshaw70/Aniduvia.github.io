@@ -1,7 +1,7 @@
 @property --a{syntax:'<angle>';initial-value:0deg;inherits:false}
 :root{--bg:#07060C;--card:#100E18;--p:#F12D91;--s:#873BFF;--t2:#A1A1AA;--b:rgba(255,255,255,.09);--d:system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
 *{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
-body{background:var(--bg);color:#fff;font:400 15px system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;overflow-x:hidden}
+html{background:#080808}body{background:#080808!important;color:#fff;font:400 15px system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;overflow-x:hidden}
 a{color:inherit;text-decoration:none;cursor:pointer}button,input,select,textarea{font:inherit;color:inherit}
 #sp{position:fixed;inset:0;z-index:99;background:radial-gradient(circle at 50% 46%,#210936 0%,#10051d 48%,#08030f 100%);display:grid;place-items:center;align-content:center;gap:24px}#sp.leaving{animation:out .25s forwards}
 #sp img{display:block;width:min(62vw,380px);max-height:260px;object-fit:contain;position:relative;z-index:1;mix-blend-mode:screen;animation:in .8s cubic-bezier(.2,.8,.2,1) both}#sp strong{font:800 24px system-ui,sans-serif;letter-spacing:.16em;color:#fff}
