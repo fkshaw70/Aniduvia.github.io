@@ -131,7 +131,24 @@ function closeLanguagePicker(afterClose){
 }
 function chooseAnimeLanguage(value){
   const id=languageTargetId;
-  closeLanguagePicker(()=>{if(id)detail(id,value)});
+  closeLanguagePicker(async()=>{
+    if(!id)return;
+    // Related recommendations do not depend on the selected audio language.
+    // Preserve the existing rendered section while detail() rebuilds the page.
+    const related=document.querySelector('#app .related-anime');
+    const savedRelated=related?related.cloneNode(true):null;
+    await detail(id,value);
+    if(savedRelated){
+      const refreshed=document.querySelector('#app .related-anime');
+      if(refreshed)refreshed.replaceWith(savedRelated);
+      else{
+        const sheet=document.getElementById('language-sheet');
+        if(sheet)sheet.before(savedRelated);
+        else app.append(savedRelated);
+      }
+      rv();
+    }
+  });
 }
 /* ---------- detail ---------- */
 async function detail(id,lang=''){const a=A.find(x=>x.id==id);if(!a){setRobots('noindex,follow');return app.innerHTML='<p class=w>Anime not found</p>'; }const{all}=await groupedEpisodes(a),langs=[...new Set(all.map(x=>x._audioLanguage))],selected=langs.includes(canonLang(lang))?canonLang(lang):(all[0]?all[0]._audioLanguage:(langs[0]||'')),ep=all.filter(x=>x._audioLanguage===selected),ss=[...new Set(ep.map(x=>x.season||1))];const rel=relatedAnimeFor(a);
