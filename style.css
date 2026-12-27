@@ -4,7 +4,7 @@
 body{background:var(--bg);color:#fff;font:400 15px system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;overflow-x:hidden}
 a{color:inherit;text-decoration:none;cursor:pointer}button,input,select,textarea{font:inherit;color:inherit}
 #sp{position:fixed;inset:0;z-index:99;background:#000;display:grid;place-items:center;align-content:center;gap:20px}#sp.leaving{animation:out .25s forwards}
-#sp img{display:none}#sp strong{font:800 24px system-ui,sans-serif;letter-spacing:.16em;color:#fff}
+#sp img{display:block;width:min(42vw,180px);max-height:110px;object-fit:contain;position:relative;z-index:1;mix-blend-mode:screen}#sp strong{font:800 24px system-ui,sans-serif;letter-spacing:.16em;color:#fff}
 #sp i{position:absolute;width:min(60vw,320px);aspect-ratio:1;border-radius:50%;border:2px solid transparent;border-top-color:var(--p);border-right-color:var(--s);animation:rot 1.2s linear infinite}
 #sp b{width:min(50vw,220px);height:3px;border-radius:9px;background:#222;overflow:hidden;position:relative}#sp b:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--s),var(--p));animation:ld 1.8s ease-out forwards}
 @keyframes in{from{opacity:0;transform:scale(.6);filter:blur(14px)}}@keyframes out{to{opacity:0;visibility:hidden;transform:scale(1.1)}}@keyframes rot{to{transform:rotate(360deg)}}@keyframes ld{from{transform:translateX(-100%)}}
@@ -34,7 +34,7 @@ nav{display:none;gap:22px;margin-left:18px;color:var(--t2);font-weight:600}nav a
 .cw{position:relative;flex:0 0 clamp(250px,70vw,380px);aspect-ratio:16/9;border-radius:20px;overflow:hidden;border:1px solid var(--b);scroll-snap-align:start}
 .pl{position:absolute;top:10px;right:10px;width:38px;height:38px;border-radius:50%;background:rgba(0,0,0,.6);display:grid;place-items:center}.ep{font-style:normal;background:var(--p);width:max-content;padding:3px 10px;border-radius:99px;font-size:12px;font-weight:800;margin-bottom:6px}.pg{position:absolute;left:0;bottom:0;height:4px;background:var(--p)}
 .gb{position:relative}.gb:before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;background:conic-gradient(from var(--a),var(--s),var(--p),transparent 40%,var(--s));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:ba 6s linear infinite;pointer-events:none;z-index:4}@keyframes ba{to{--a:360deg}}
-.hero{margin:16px 4%;height:min(80vh,640px);border-radius:30px;overflow:hidden;background:#0c0a14}
+.hero{margin:12px 4%;height:min(46vh,360px);border-radius:24px;overflow:hidden;background:#0c0a14}
 .sl{position:absolute;inset:0;opacity:0;transition:opacity .9s;pointer-events:none}.sl.on{opacity:1;pointer-events:auto}
 .sl .bgi{position:absolute;inset:0;transform:scale(1.15);transition:transform 8s linear}.sl.on .bgi{transform:scale(1)}
 .sl:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(7,6,12,.94),rgba(7,6,12,.1)),linear-gradient(0deg,#07060C,transparent 55%)}
@@ -102,7 +102,7 @@ footer{padding:20px 4% 60px;text-align:center;color:var(--t2)}.soc{display:flex;
 .yt{background:#ff0033}.ig{background:linear-gradient(45deg,#f9a03f,#e1306c,#833ab4)}.tgm{background:#229ED9}
 #ts{position:fixed;left:50%;bottom:24px;z-index:99;transform:translate(-50%,140px);background:linear-gradient(135deg,var(--p),var(--s));padding:12px 22px;border-radius:99px;font-weight:600;transition:.4s;max-width:90vw;text-align:center}#ts.on{transform:translate(-50%,0)}
 .hero.emp{height:min(58vh,460px)}.emp .hc{bottom:50px}footer h3{margin:0 0 4px}.bar{height:6px;border-radius:9px;background:#26242f;overflow:hidden}.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--p),var(--s));transition:.2s}.pkb.vid{min-height:96px}
-@media(min-width:900px){nav{display:flex}.hm{display:none}.sbox{display:block}.dt{grid-template-columns:210px 1fr}.dh{height:56vh}.stg{grid-template-columns:repeat(4,1fr)}}
+@media(min-width:900px){nav{display:flex}.hm{display:none}.sbox{display:block}.dt{grid-template-columns:210px 1fr}.dh{height:56vh}.hero{height:min(80vh,640px)}.stg{grid-template-columns:repeat(4,1fr)}}
 @media(prefers-reduced-motion:reduce){*,:before,:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 
 
