@@ -373,7 +373,7 @@ body>header{position:sticky!important;top:0!important;z-index:100!important}
 .pw:fullscreen .ctop,.pw.fakefs .ctop{padding-left:max(14px,env(safe-area-inset-left));padding-right:max(14px,env(safe-area-inset-right))}
 .pw:fullscreen .cbot,.pw.fakefs .cbot{padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right));padding-bottom:max(8px,env(safe-area-inset-bottom))}
 @media(max-width:600px){
- .pw{width:100%;aspect-ratio:16/9;border-radius:0}
+ .pw{width:100%;aspect-ratio:17/11;border-radius:0}
  .ctop{min-height:34px;padding:6px 8px;font-size:11px}
  .ctop .xb{width:30px;height:30px}
  .cmid{gap:clamp(12px,4vw,25px)}
@@ -417,7 +417,7 @@ body>header{position:sticky!important;top:0!important;z-index:100!important}
 }
 @media(max-width:600px){
  .pw:not(.drive-fallback) .cbot{padding:0 9px 30px}
- .pw.drive-fallback iframe{left:2.5%;top:2.5%;width:95%;height:95%}
+ .pw.drive-fallback iframe{left:0;top:0;width:100%;height:100%;transform:none}
 }
 
 /* Keep the player top edge in place; add height below and slightly reduce the embedded Drive view. */
