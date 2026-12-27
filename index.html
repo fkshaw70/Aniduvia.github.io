@@ -23,7 +23,7 @@
 <meta name="twitter:image" content="https://aniduvia.pages.dev/logo.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"ANIDUVIA","alternateName":"Aniduvia","url":"https://aniduvia.pages.dev/"},{"@type":"Organization","name":"ANIDUVIA Studio","url":"https://aniduvia.pages.dev/","logo":"https://aniduvia.pages.dev/logo.png","sameAs":["https://youtube.com/@aniduvia","https://www.instagram.com/aniduvia_studio/","https://t.me/aniduvia_studio"]}]}</script>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="preconnect" href="https://azytoysvvbkxyyaclcpi.supabase.co" crossorigin>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script><link rel="stylesheet" href="/style.css?v=10">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script><link rel="stylesheet" href="/style.css?v=11">
 </head><body>
 <noscript><h1>ANIDUVIA</h1><p>Watch anime series and movies online. Please enable JavaScript to use this site.</p></noscript><div id=sp><img src="/logo.png" alt="ANIDUVIA logo" fetchpriority="high"><i></i><b></b></div>
 <header><a href="/"><img class=logo src="/logo.png" alt=ANIDUVIA></a>
@@ -76,8 +76,8 @@ const titleKey=t=>String(t||'').toLowerCase().normalize('NFKD').replace(/[\u0300
 const rv=()=>{const o=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&(e.target.classList.add('in'),o.unobserve(e.target))),{threshold:.08});document.querySelectorAll('.rv').forEach(x=>o.observe(x))};
 
 function go(path){history.pushState({},'',path);R()}
-async function R(){clearInterval(hi);clearInterval(yti);$('#dr').classList.remove('on');$('#pm').classList.remove('on');first=0;scrollTo(0,0);seo();const[,r,a]=(location.pathname||'/').split('/').map(decodeURIComponent);
-try{if(!r)await home();else if(r=='a')await detail(a);else if(r=='w')await watch(a);else if(r=='s')browse(a||'');else if(r=='g')browse('',a);else if(r=='t')browse('','',a);else if(r=='l')browse('','','',a);else if(r=='wish')wish();else if(r=='me')await prof();else if(r=='admin')await admin();else app.innerHTML='<p class=w>Page not found</p>'}catch(e){app.innerHTML=`<p class=w>Something went wrong: ${esc(e.message)}</p>`}rv()}
+async function R(){clearInterval(hi);clearInterval(yti);$('#dr').classList.remove('on');$('#pm').classList.remove('on');first=0;history.scrollRestoration='manual';scrollTo({top:0,left:0,behavior:'instant'});document.querySelectorAll('body > canvas,body > .particle-layer,body > #particles,body > #starfield').forEach(n=>n.remove());seo();const[,r,a]=(location.pathname||'/').split('/').map(decodeURIComponent);
+try{if(!r)await home();else if(r=='a')await detail(a);else if(r=='w')await watch(a);else if(r=='s')browse(a||'');else if(r=='g')browse('',a);else if(r=='t')browse('','',a);else if(r=='l')browse('','','',a);else if(r=='wish')wish();else if(r=='me')await prof();else if(r=='admin')await admin();else app.innerHTML='<p class=w>Page not found</p>'}catch(e){app.innerHTML=`<p class=w>Something went wrong: ${esc(e.message)}</p>`}rv();requestAnimationFrame(()=>requestAnimationFrame(()=>scrollTo({top:0,left:0,behavior:'instant'})))}
 addEventListener('popstate',R);
 /* ---------- home ---------- */
 const LG=['Japanese','English','Hindi','Bengali','Tamil','Telugu','Korean','Chinese','French','Spanish','German','Arabic','Russian'],lb=l=>l=='Japanese'?'Japanese':l+' Dub',lc=l=>({Japanese:'JP',Hindi:'HI',English:'EN',Bengali:'BN',Tamil:'TA',Telugu:'TE',Korean:'KO',Chinese:'ZH',French:'FR',Spanish:'ES',German:'DE',Arabic:'AR',Russian:'RU'}[l]||l.slice(0,2).toUpperCase());
