@@ -22,10 +22,10 @@
 <meta name="twitter:description" content="Discover anime series and movies on ANIDUVIA.">
 <meta name="twitter:image" content="https://aniduvia.pages.dev/logo.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"ANIDUVIA","alternateName":"Aniduvia","url":"https://aniduvia.pages.dev/"},{"@type":"Organization","name":"ANIDUVIA Studio","url":"https://aniduvia.pages.dev/","logo":"https://aniduvia.pages.dev/logo.png","sameAs":["https://youtube.com/@aniduvia","https://www.instagram.com/aniduvia_studio/","https://t.me/aniduvia_studio"]}]}</script>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script><link rel="stylesheet" href="/style.css?v=6">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="preconnect" href="https://azytoysvvbkxyyaclcpi.supabase.co" crossorigin>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script><link rel="stylesheet" href="/style.css?v=7">
 </head><body>
-<noscript><h1>ANIDUVIA</h1><p>Watch anime series and movies online. Please enable JavaScript to use this site.</p></noscript><canvas id=bg></canvas><div id=sp><img src="/logo.png" alt=""><i></i><b></b></div><div id=wipe></div>
+<noscript><h1>ANIDUVIA</h1><p>Watch anime series and movies online. Please enable JavaScript to use this site.</p></noscript><div id=sp><strong>ANIDUVIA</strong><i></i><b></b></div>
 <header><a href="/"><img class=logo src="/logo.png" alt=ANIDUVIA></a>
 <nav><a href="/">Home</a><a href="/s/">Browse</a><a href="/t/Movie">Movies</a><a href="/t/Series">Series</a><a href="/wish">Wishlist</a></nav>
 <div class=sp></div><div class=sbox><input id=q placeholder="Search anime…" autocomplete=off><div class=sg></div></div>
@@ -49,9 +49,7 @@ const isA=()=>!!(me&&P&&['admin','owner'].includes(String(P.role||'').toLowerCas
 const socials=()=>`<div class=soc><a class="sc yt" href="${C.L.yt}" target=_blank rel=noopener>▶ YouTube</a><a class="sc ig" href="${C.L.ig}" target=_blank rel=noopener>◎ Instagram</a><a class="sc tgm" href="${C.L.tg}" target=_blank rel=noopener>✈ Telegram</a></div>`;
 $('#ft').innerHTML='<h3>Join the crew</h3><p class=mu>Follow ANIDUVIA Studio</p>'+socials()+'<div id="ad-slot" aria-label="Advertisement space"><b>ADVERTISEMENT</b><span>Ad banner space</span><small>Reserved for an approved banner</small></div><p>© ANIDUVIA Studio</p>';
 const sh=()=>navigator.share?navigator.share({url:location.href}):(navigator.clipboard.writeText(location.href),toast('Link copied'));
-/* motion: particles + tilt */
-(()=>{const c=$('#bg'),x=c.getContext('2d'),reduce=matchMedia('(prefers-reduced-motion:reduce)').matches,small=matchMedia('(max-width:700px)').matches;if(reduce||small){c.remove();return}let w,h,Q=[],frame=0,last=0,active=!document.hidden;const rs=()=>{w=innerWidth;h=innerHeight;const d=Math.min(devicePixelRatio||1,1.25);c.width=Math.round(w*d);c.height=Math.round(h*d);x.setTransform(d,0,0,d,0,0);Q=Array.from({length:Math.min(48,w/22|0)},()=>({x:Math.random()*w,y:Math.random()*h,r:Math.random()*1.5+.4,v:Math.random()*.3+.06,c:Math.random()<.5?'135,59,255':'241,45,145'}))};const draw=t=>{if(!active)return;if(t-last<33){frame=requestAnimationFrame(draw);return}last=t;x.clearRect(0,0,w,h);Q.forEach(p=>{p.y-=p.v;if(p.y<0){p.y=h;p.x=Math.random()*w}x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fillStyle=`rgba(${p.c},.75)`;x.fill()});frame=requestAnimationFrame(draw)};const stop=()=>{active=false;cancelAnimationFrame(frame)};const start=()=>{if(active)return;active=true;last=0;frame=requestAnimationFrame(draw)};rs();addEventListener('resize',rs,{passive:true});document.addEventListener('visibilitychange',()=>document.hidden?stop():start());if(active)frame=requestAnimationFrame(draw)})();
-if(matchMedia('(hover:hover)').matches){document.addEventListener('pointermove',e=>{const c=e.target.closest?.('.card');if(!c)return;const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;c.style.transform=`perspective(700px) rotateY(${(x-.5)*16}deg) rotateX(${(.5-y)*16}deg) translateY(-6px)`;c.style.setProperty('--gx',x*100+'%');c.style.setProperty('--gy',y*100+'%')});document.addEventListener('pointerout',e=>{const c=e.target.closest?.('.card');if(c)c.style.transform=''})}
+/* Decorative particle and pointer-tilt effects removed for a lighter interface. */
 document.addEventListener('click',e=>{if(!e.target.closest('#pb'))$('#pm').classList.remove('on')});
 document.addEventListener('pointerdown',e=>{if(e.target.closest('button,a,.chip,.card,.nw,summary,.pkb'))SFX.tap()},{passive:true});
 let lastH;document.addEventListener('pointerover',e=>{const c=e.target.closest('.card,.ac,.er');if(c&&c!==lastH&&matchMedia('(hover:hover)').matches){lastH=c;SFX.tick()}});
@@ -78,7 +76,7 @@ const titleKey=t=>String(t||'').toLowerCase().normalize('NFKD').replace(/[\u0300
 const rv=()=>{const o=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&(e.target.classList.add('in'),o.unobserve(e.target))),{threshold:.08});document.querySelectorAll('.rv').forEach(x=>o.observe(x))};
 
 function go(path){history.pushState({},'',path);R()}
-async function R(){clearInterval(hi);clearInterval(yti);$('#dr').classList.remove('on');$('#pm').classList.remove('on');const w=$('#wipe');if(!first){w.classList.remove('go');void w.offsetWidth;w.classList.add('go');SFX.whoosh();await new Promise(r=>setTimeout(r,290))}first=0;scrollTo(0,0);seo();const[,r,a]=(location.pathname||'/').split('/').map(decodeURIComponent);
+async function R(){clearInterval(hi);clearInterval(yti);$('#dr').classList.remove('on');$('#pm').classList.remove('on');first=0;scrollTo(0,0);seo();const[,r,a]=(location.pathname||'/').split('/').map(decodeURIComponent);
 try{if(!r)await home();else if(r=='a')await detail(a);else if(r=='w')await watch(a);else if(r=='s')browse(a||'');else if(r=='g')browse('',a);else if(r=='t')browse('','',a);else if(r=='l')browse('','','',a);else if(r=='wish')wish();else if(r=='me')await prof();else if(r=='admin')await admin();else app.innerHTML='<p class=w>Page not found</p>'}catch(e){app.innerHTML=`<p class=w>Something went wrong: ${esc(e.message)}</p>`}rv()}
 addEventListener('popstate',R);
 /* ---------- home ---------- */
@@ -242,11 +240,10 @@ async function sk(i){const f=i.files[0];if(!f)return;const l=i.closest('.pk'),s=
 (async()=>{
   const sp=$('#sp');
   if(location.hash.startsWith('/'))history.replaceState({},'',location.hash.slice(1));
-  try{await loadA()}catch(e){console.error('ANIDUVIA data startup:',e)}
   try{
-    const{data:{session}}=await sb.auth.getSession();
-    await setU(session);
-  }catch(e){console.error('ANIDUVIA auth startup:',e);try{await setU(null)}catch(_){}}
+    const [_,sessionResult]=await Promise.all([loadA(),sb.auth.getSession()]);
+    await setU(sessionResult.data.session);
+  }catch(e){console.error('ANIDUVIA startup:',e);try{await setU(null)}catch(_){}}
   try{
     sb.auth.onAuthStateChange((ev,s)=>{
       if(ev=='PASSWORD_RECOVERY'){go('/me');toast('Set your new password below')}
@@ -263,7 +260,7 @@ async function sk(i){const f=i.files[0];if(!f)return;const l=i.closest('.pk'),s=
         const removeSplash=()=>{if(sp.isConnected)sp.remove()};
         sp.classList.add('leaving');
         sp.addEventListener('animationend',removeSplash,{once:true});
-        setTimeout(removeSplash,1800);
+        setTimeout(removeSplash,350);
       }
     });
   }
