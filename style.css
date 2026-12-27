@@ -392,3 +392,8 @@ body>header{position:sticky!important;top:0!important;z-index:100!important}
  .watch-full{padding:9px 8px;font-size:10px}
 }
 @media(orientation:landscape) and (max-height:500px){.pw{width:100%;height:100%;max-width:none;aspect-ratio:auto}}
+
+/* Google Drive fallback: preserve its native interactive controls. */
+.pw.drive-fallback .ctl{display:none!important;pointer-events:none!important}
+.pw.drive-fallback iframe{position:absolute;inset:0;width:100%;height:100%;z-index:2}
+.pw.drive-fallback{isolation:isolate}
