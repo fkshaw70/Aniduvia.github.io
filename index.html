@@ -23,7 +23,7 @@
 <meta name="twitter:image" content="https://aniduvia.pages.dev/logo.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"ANIDUVIA","alternateName":"Aniduvia","url":"https://aniduvia.pages.dev/"},{"@type":"Organization","name":"ANIDUVIA Studio","url":"https://aniduvia.pages.dev/","logo":"https://aniduvia.pages.dev/logo.png","sameAs":["https://youtube.com/@aniduvia","https://www.instagram.com/aniduvia_studio/","https://t.me/aniduvia_studio"]}]}</script>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="preconnect" href="https://azytoysvvbkxyyaclcpi.supabase.co" crossorigin>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script><link rel="stylesheet" href="/style.css?v=12">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script><link rel="stylesheet" href="/style.css?v=13">
 </head><body>
 <noscript><h1>ANIDUVIA</h1><p>Watch anime series and movies online. Please enable JavaScript to use this site.</p></noscript><div id=sp><img src="/logo.png" alt="ANIDUVIA logo" fetchpriority="high"><i></i><b></b></div>
 <header><a href="/"><img class=logo src="/logo.png" alt=ANIDUVIA></a>
@@ -135,7 +135,7 @@ app.innerHTML=`<section class=dh>${im(a.background||a.poster,'bgi')}</section><s
 /* ---------- comments ---------- */
 const rc=()=>cmt(...cur);
 async function cmt(aid,eid){cur=[aid,eid];let q=sb.from('comments').select('*,profiles(name,avatar)').eq('anime_id',aid);q=eid?q.eq('episode_id',eid):q.is('episode_id',null);const{data}=await q.order('pinned',{ascending:false}).order('created_at',{ascending:false});const d=data||[];
-const one=c=>`<div class=cm><b>${c.pinned?'📍 ':''}${esc(c.profiles?.name||'User')}</b> <small>${new Date(c.created_at).toLocaleDateString()}</small><p>${esc(c.body)}</p>${!c.parent_id?`<a onclick="rep('${c.id}')">Reply</a>`:''}${me&&(me.id==c.user_id||isA())?`<a onclick="dc('${c.id}')">Delete</a>`:''}${isA()&&!c.parent_id?`<a onclick="pc('${c.id}',${!c.pinned})">${c.pinned?'Unpin':'Pin'}</a>`:''}</div>`;
+const one=c=>`<div class=cm><div class=cmhead>${av(c.profiles?.name||'User',c.profiles?.avatar)}<div class=cmmeta><b>${c.pinned?'📍 ':''}${esc(c.profiles?.name||'User')}</b><small>${new Date(c.created_at).toLocaleDateString()}</small></div></div><p>${esc(c.body)}</p>${!c.parent_id?`<a onclick="rep('${c.id}')">Reply</a>`:''}${me&&(me.id==c.user_id||isA())?`<a onclick="dc('${c.id}')">Delete</a>`:''}${isA()&&!c.parent_id?`<a onclick="pc('${c.id}',${!c.pinned})">${c.pinned?'Unpin':'Pin'}</a>`:''}</div>`;
 $('#cm').innerHTML=`<div class=cf><input id=ci maxlength=1000 placeholder="${me?'Write a comment…':'Log in to comment'}"><button class=bt onclick="pcm(null,$('#ci').value)">Post</button></div>`+d.filter(c=>!c.parent_id).map(c=>one(c)+d.filter(r=>r.parent_id==c.id).reverse().map(r=>`<div class=rp>${one(r)}</div>`).join('')).join('')}
 async function pcm(par,txt){if(!me)return auth();txt=(txt||'').trim();if(!txt)return;const r=await sb.from('comments').insert({anime_id:cur[0],episode_id:cur[1]||null,user_id:me.id,parent_id:par,body:txt});if(r.error)return toast('Cannot post: '+r.error.message);rc()}
 const rep=p=>{const t=prompt('Your reply');if(t)pcm(p,t)};
