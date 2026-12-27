@@ -323,3 +323,6 @@ body>canvas,body>.particle-layer,body>#particles,body>#starfield{display:none!im
 body>header{position:sticky!important;top:0!important;z-index:100!important}
 #app{display:block!important;min-height:0!important;margin:0!important;padding:0!important;overflow-anchor:none}
 #app>.w:first-child{margin-top:0!important}
+
+/* Comment author profile photos */
+.cmhead{display:flex;align-items:center;gap:10px;margin-bottom:6px}.cmhead>.av{width:36px;height:36px;font-size:14px}.cmmeta{display:flex;align-items:baseline;flex-wrap:wrap;gap:7px}.cmmeta small{color:var(--t2);font-size:12px}.cm>p{margin:4px 0 8px}
