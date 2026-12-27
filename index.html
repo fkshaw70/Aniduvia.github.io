@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="en"><head>
     <meta name="google-site-verification" content="3FrJXtM2bRZK-ecOvv5bg0iTMG1sAAgi6jSq9f9s4Wk" /><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#10051e">
-<title>ANIDUVIA | Watch Anime Online</title>
-<meta name="description" content="ANIDUVIA is an anime streaming platform. Discover anime series and movies, explore dubbed titles, save your wishlist and continue watching where you left off.">
+<title>ANIDUVIA | Watch Anime Series &amp; Movies</title>
+<meta name="description" content="Explore anime series and movies on ANIDUVIA. Browse titles by genre and discover available audio languages, episodes, and new releases.">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="author" content="ANIDUVIA Studio">
 <meta name="application-name" content="ANIDUVIA">
@@ -15,18 +15,21 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ANIDUVIA">
 <meta property="og:url" content="https://aniduvia.pages.dev/">
-<meta property="og:title" content="ANIDUVIA | Watch Anime Online">
-<meta property="og:description" content="Discover anime series and movies on ANIDUVIA.">
+<meta property="og:title" content="ANIDUVIA | Watch Anime Series &amp; Movies">
+<meta property="og:description" content="Explore anime series and movies on ANIDUVIA. Browse titles by genre and discover available audio languages, episodes, and new releases.">
 <meta property="og:image" content="https://aniduvia.pages.dev/logo.png">
+<meta property="og:image:alt" content="ANIDUVIA logo">
+<meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="ANIDUVIA | Watch Anime Online">
-<meta name="twitter:description" content="Discover anime series and movies on ANIDUVIA.">
+<meta name="twitter:title" content="ANIDUVIA | Watch Anime Series &amp; Movies">
+<meta name="twitter:description" content="Explore anime series and movies on ANIDUVIA. Browse titles by genre and discover available audio languages, episodes, and new releases.">
 <meta name="twitter:image" content="https://aniduvia.pages.dev/logo.png">
+<meta name="twitter:image:alt" content="ANIDUVIA logo">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"ANIDUVIA","alternateName":"Aniduvia","url":"https://aniduvia.pages.dev/"},{"@type":"Organization","name":"ANIDUVIA Studio","url":"https://aniduvia.pages.dev/","logo":"https://aniduvia.pages.dev/logo.png","sameAs":["https://youtube.com/@aniduvia","https://www.instagram.com/aniduvia_studio/","https://t.me/aniduvia_studio"]}]}</script>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="preconnect" href="https://azytoysvvbkxyyaclcpi.supabase.co" crossorigin>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script><link rel="stylesheet" href="/style.css?v=19">
 </head><body>
-<noscript><h1>ANIDUVIA</h1><p>Watch anime series and movies online. Please enable JavaScript to use this site.</p></noscript><div id=sp><img src="/logo.png" alt="ANIDUVIA logo" fetchpriority="high"><i></i><b></b></div>
+<noscript><main><h1>ANIDUVIA | Watch Anime Series &amp; Movies</h1><p>Explore anime series and movies, browse titles by genre, and discover available audio languages and new releases.</p><nav aria-label="Main navigation"><a href="/s/">Browse Anime</a> · <a href="/t/Movie">Anime Movies</a> · <a href="/t/Series">Anime Series</a></nav><p>Please enable JavaScript to use the full ANIDUVIA experience.</p></main></noscript><div id=sp><img src="/logo.png" alt="ANIDUVIA logo" fetchpriority="high"><i></i><b></b></div>
 <header><a href="/"><img class=logo src="/logo.png" alt=ANIDUVIA></a>
 <nav><a href="/">Home</a><a href="/s/">Browse</a><a href="/t/Movie">Movies</a><a href="/t/Series">Series</a><a href="/wish">Wishlist</a></nav>
 <div class=sp></div><div class=sbox><input id=q placeholder="Search anime…" autocomplete=off><div class=sg></div></div>
@@ -44,8 +47,8 @@ const SFX=(()=>{let c,on=localStorage.sfx!='0';const au=()=>{c=c||new(window.Aud
 const tn=(f,d,ty='sine',v=.05,s=0,f2)=>{if(!on)return;try{const a=au(),o=a.createOscillator(),g=a.createGain(),n=a.currentTime+s;o.type=ty;o.frequency.setValueAtTime(f,n);if(f2)o.frequency.exponentialRampToValueAtTime(f2,n+d);g.gain.setValueAtTime(.0001,n);g.gain.exponentialRampToValueAtTime(v,n+.01);g.gain.exponentialRampToValueAtTime(.0001,n+d);o.connect(g);g.connect(a.destination);o.start(n);o.stop(n+d+.02)}catch(_){}};
 return{get on(){return on},toggle(){on=!on;localStorage.sfx=on?1:0;return on},tap:()=>tn(520,.08,'triangle',.05,0,780),tick:()=>tn(1500,.03,'sine',.012),swish:()=>tn(250,.4,'sawtooth',.012,0,1100),whoosh:()=>{tn(140,.55,'sawtooth',.02,0,900);tn(900,.4,'sine',.015,.15,300)},ok:()=>{tn(660,.18,'sine',.05);tn(990,.3,'sine',.05,.1)},err:()=>tn(220,.3,'square',.025,0,110)}})();
 const toast=m=>{const t=$('#ts');t.textContent=m;t.className='on';/fail|cannot|error|invalid|wrong|not |must|limit|enter|choose|required|match/i.test(m)?SFX.err():SFX.ok();clearTimeout(tm);tm=setTimeout(()=>t.className='',3200)};
-const DD='ANIDUVIA is an anime streaming platform. Watch anime series and movies online, save your wishlist and continue watching where you left off.';
-const seo=(t,d,img,ld)=>{const T=t?t+' · ANIDUVIA':'Aniduvia | Watch Animes Online',D=(d||DD).replace(/\s+/g,' ').slice(0,160),I=img||C.SITE+'logo.png',m=(k,v,a='name')=>{const e=document.querySelector(`meta[${a}="${k}"]`);if(e)e.content=v};document.title=T;m('description',D);m('og:title',T,'property');m('og:description',D,'property');m('og:image',I,'property');m('og:url',location.origin+location.pathname,'property');const can=document.querySelector('link[rel="canonical"]');if(can)can.href=location.origin+location.pathname;m('twitter:title',T);m('twitter:description',D);m('twitter:image',I);const o=$('#ld2');if(o)o.remove();if(ld){const l=document.createElement('script');l.id='ld2';l.type='application/ld+json';l.textContent=JSON.stringify(ld);document.head.appendChild(l)}};
+const DD='Explore anime series and movies on ANIDUVIA. Browse titles by genre and discover available audio languages, episodes, and new releases.';
+const seo=(t,d,img,ld)=>{const T=t?t+' · ANIDUVIA':'ANIDUVIA | Watch Anime Series & Movies',D=(d||DD).replace(/\s+/g,' ').slice(0,160),I=img||C.SITE+'logo.png',m=(k,v,a='name')=>{const e=document.querySelector(`meta[${a}="${k}"]`);if(e)e.content=v};document.title=T;m('description',D);m('og:title',T,'property');m('og:description',D,'property');m('og:image',I,'property');m('og:url',location.origin+location.pathname,'property');const can=document.querySelector('link[rel="canonical"]');if(can)can.href=location.origin+location.pathname;m('twitter:title',T);m('twitter:description',D);m('twitter:image',I);const o=$('#ld2');if(o)o.remove();if(ld){const l=document.createElement('script');l.id='ld2';l.type='application/ld+json';l.textContent=JSON.stringify(ld);document.head.appendChild(l)}};
 const isA=()=>!!(me&&P&&['admin','owner'].includes(String(P.role||'').toLowerCase()));
 const socials=()=>`<div class=soc><a class="sc yt" href="${C.L.yt}" target=_blank rel=noopener>▶ YouTube</a><a class="sc ig" href="${C.L.ig}" target=_blank rel=noopener>◎ Instagram</a><a class="sc tgm" href="${C.L.tg}" target=_blank rel=noopener>✈ Telegram</a></div>`;
 $('#ft').innerHTML='<h3>Join the crew</h3><p class=mu>Follow ANIDUVIA Studio</p>'+socials()+'<div id="ad-slot" aria-label="Advertisement space"><b>ADVERTISEMENT</b><span>Ad banner space</span><small>Reserved for an approved banner</small></div><p>© ANIDUVIA Studio</p>';
