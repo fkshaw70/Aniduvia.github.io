@@ -160,7 +160,8 @@ footer{padding:20px 4% 60px;text-align:center;color:var(--t2)}.soc{display:flex;
 /* Keep related anime visible after every audio-language rerender. */
 .related-anime{display:block!important;opacity:1!important;visibility:visible!important;transform:none!important;}
 .related-anime .rw{display:flex!important;overflow-x:auto!important;opacity:1!important;visibility:visible!important;}
-.related-anime .rw .card{display:block!important;flex:0 0 clamp(150px,42vw,215px)!important;min-width:0!important;opacity:1!important;visibility:visible!important;animation:none!important;transform:none!important;}
+@keyframes relatedCardEnter{from{opacity:0;transform:translateY(22px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+.related-anime .rw .card{display:block!important;flex:0 0 clamp(150px,42vw,215px)!important;min-width:0!important;visibility:visible!important;animation:relatedCardEnter .55s ease both!important;animation-delay:calc(var(--i,0)*65ms)!important;will-change:opacity,transform;}
 .related-anime .card img,.related-anime .card .ct,.related-anime .card .rt,.related-anime .card .lgs{opacity:1!important;visibility:visible!important;}
 
 
