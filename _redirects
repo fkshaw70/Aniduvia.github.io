@@ -1,1 +1,17 @@
-/* /index.html 200
+# ANIDUVIA client-side routes. Keep unrelated paths eligible for the 404 response.
+/s /index.html 200
+/s/ /index.html 200
+/s/* /index.html 200
+/t /index.html 200
+/t/ /index.html 200
+/t/* /index.html 200
+/a/* /index.html 200
+/w/* /index.html 200
+/g/* /index.html 200
+/l/* /index.html 200
+/wish /index.html 200
+/wish/ /index.html 200
+/me /index.html 200
+/me/ /index.html 200
+/admin /index.html 200
+/admin/ /index.html 200
