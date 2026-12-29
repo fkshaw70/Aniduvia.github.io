@@ -157,11 +157,7 @@ footer{padding:20px 4% 60px;text-align:center;color:var(--t2)}.soc{display:flex;
 
 /* Neon-purple language badge backgrounds. */
 .lgs i{background:linear-gradient(0deg,rgba(20,0,38,.40),rgba(20,0,38,.40)),linear-gradient(135deg,var(--p),var(--s))!important;border-color:rgba(150,105,190,.62)!important;color:#fff!important;box-shadow:0 2px 8px rgba(65,0,105,.28),inset 0 1px 0 rgba(255,255,255,.10)!important;text-shadow:0 1px 4px rgba(0,0,0,.38)}
-/* Related cards must remain visible across repeated audio-language rerenders. */
-.related-anime{display:block!important;opacity:1!important;visibility:visible!important;transform:none!important;}
-.related-anime .rw{display:flex!important;overflow-x:auto!important;opacity:1!important;visibility:visible!important;}
-.related-anime .rw .card{display:block!important;flex:0 0 clamp(150px,42vw,215px)!important;min-width:0!important;visibility:visible!important;animation:cin .7s backwards!important;animation-delay:calc(var(--i,0)*70ms)!important;will-change:transform,opacity!important;}
-.related-anime .card img,.related-anime .card .ct,.related-anime .card .rt,.related-anime .card .lgs{opacity:1!important;visibility:visible!important;}
+
 
 
 /* Premium bottom-up audio language picker. */
@@ -434,13 +430,9 @@ body>header{position:sticky!important;top:0!important;z-index:100!important}
  transform:translateY(-50%);
 }
 
-/* Keep Related Anime content visible after audio-language detail rerenders. */
-#app .related-anime,
-#app .related-anime *{
-  visibility:visible!important;
-  opacity:1!important;
-}
-#app .related-anime .rw .card{
-  animation:cin .7s both!important;
-  animation-delay:calc(var(--i,0)*70ms)!important;
-}
+/* Related Anime uses the same responsive grid layout as Browse Anime.
+   Keep this section independent of the horizontal carousel animation lifecycle. */
+#app .related-anime{display:block;visibility:visible;opacity:1;transform:none}
+#app .related-anime .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;visibility:visible;opacity:1}
+#app .related-anime .grid .card{display:block;width:auto;min-width:0;visibility:visible;opacity:1;animation:none;transform:none}
+#app .related-anime .grid .card img{display:block;visibility:visible;opacity:1}
