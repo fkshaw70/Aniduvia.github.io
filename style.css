@@ -433,3 +433,14 @@ body>header{position:sticky!important;top:0!important;z-index:100!important}
  max-height:none;
  transform:translateY(-50%);
 }
+
+/* Keep Related Anime content visible after audio-language detail rerenders. */
+#app .related-anime,
+#app .related-anime *{
+  visibility:visible!important;
+  opacity:1!important;
+}
+#app .related-anime .rw .card{
+  animation:cin .7s both!important;
+  animation-delay:calc(var(--i,0)*70ms)!important;
+}
