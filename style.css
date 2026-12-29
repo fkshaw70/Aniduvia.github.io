@@ -41,7 +41,7 @@ nav{display:none;gap:22px;margin-left:18px;color:var(--t2);font-weight:600}nav a
 .orb{position:absolute;z-index:1;right:-12%;top:-5%;width:78vmin;aspect-ratio:1;border-radius:50%;border:1.5px solid rgba(135,59,255,.55);transform:rotate(-20deg) scaleY(.32);animation:ob 14s linear infinite;pointer-events:none}.orb:after{content:"";position:absolute;top:-6px;left:50%;width:12px;height:12px;border-radius:50%;background:var(--p);box-shadow:0 0 22px 6px var(--p)}.o2{width:60vmin;border-color:rgba(241,45,145,.45);animation-direction:reverse;animation-duration:20s;top:8%}@keyframes ob{to{transform:rotate(340deg) scaleY(.32)}}
 .hc{position:absolute;z-index:2;left:6%;right:6%;bottom:92px;max-width:640px;display:flex;flex-direction:column;gap:14px;opacity:0;transition:.6s .2s}.sl.on .hc{opacity:1}
 .wd{display:inline-block;white-space:nowrap}.wd span{display:inline-block;opacity:0;transform:translateY(46px) rotate(8deg)}.sl.on .wd span{animation:up .8s calc(var(--i)*32ms + .25s) cubic-bezier(.2,.8,.2,1) forwards}@keyframes up{to{opacity:1;transform:none}}
-.hc>:not(h1){opacity:0;transform:translateY(20px)}.sl.on .hc>:not(h1){animation:up .8s .75s forwards}.sl.on .hc>:nth-child(4){animation-delay:.9s}.sl.on .hc>:nth-child(5){animation-delay:1.05s}
+.hc>:not(.hero-title){opacity:0;transform:translateY(20px)}.sl.on .hc>:not(.hero-title){animation:up .8s .75s forwards}.sl.on .hc>:nth-child(4){animation-delay:.9s}.sl.on .hc>:nth-child(5){animation-delay:1.05s}
 .hc p,.sy{color:#d4d4d8;line-height:1.6}.hc p{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .pill{width:max-content;color:var(--p);border:1px solid var(--p);background:rgba(241,45,145,.12);border-radius:99px;padding:6px 14px;font-size:11px;font-weight:800;letter-spacing:.18em}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.chip{background:rgba(255,255,255,.09);border:1px solid var(--b);border-radius:99px;padding:6px 14px;font-size:13px;color:#e4e4e7;cursor:pointer;transition:.25s}a.chip:hover,.ch.on{border-color:var(--p);color:#fff;background:rgba(241,45,145,.28)}
@@ -440,7 +440,7 @@ body>header{position:sticky!important;top:0!important;z-index:100!important}
   font-size:clamp(19px,3.6vw,28px);
   position:relative;
   padding-bottom:8px;
-  margin:0 0 14px;
+  margin:0.83em 0;
   font-weight:700;
   letter-spacing:-.02em;
 }
@@ -462,6 +462,6 @@ body>header{position:sticky!important;top:0!important;z-index:100!important}
   font-weight:800;
   letter-spacing:-.035em;
   padding-bottom:0;
-  margin:0;
+  margin:0.67em 0;
 }
 .hero .hero-title:after{display:none}
