@@ -96,7 +96,7 @@ const hero=f=>`<section class="hero gb${f[0].empty?' emp':''}" onmouseenter="hp=
 function hg(d){SFX.swish();const s=document.querySelectorAll('.sl'),t=document.querySelectorAll('#dt i');if(!s.length)return;s[hx].classList.remove('on');t[hx].classList.remove('on');hx=(hx+d+s.length)%s.length;s[hx].classList.add('on');t[hx].classList.add('on')}
 const MQ=`<div class=mq><div>${'<span>ANIDUVIA</span><b>✦</b>'.repeat(14)}</div></div>`;
 async function home(){const p=uniqueAnime(A.filter(a=>a.published));let f=p.filter(a=>a.featured).sort((x,y)=>(x.featured_order||0)-(y.featured_order||0));if(!f.length)f=p.slice(0,4);if(!f.length)f=[{empty:1,title:'ANIDUVIA',synopsis:'Anime will appear here as soon as it is added.'}];let cw='';
-if(me){try{const{data,error}=await sb.from('progress').select('*,episodes(id,title,number,thumb)').eq('user_id',me.id).order('updated_at',{ascending:false}).limit(10);if(error)throw error;const l=(data||[]).filter(x=>x.episodes&&p.find(a=>a.id==x.anime_id));if(l.length)cw=`<section class="w rv"><div class=sh><div><h2>Continue Watching</h2><p>Pick up where you left off</p></div></div><div class=rw>${l.map(x=>{const a=p.find(a=>a.id==x.anime_id);return`<a class=cw href="/w/${x.episode_id}">${im(x.episodes.thumb||a.background||a.poster,'',a.title+' continue watching thumbnail')}<span class=pl>▶</span><div class=ct><em class=ep>EP ${String(x.episodes.number).padStart(2,'0')}</em><b>${esc(x.episodes.title)}</b><small>${esc(a.title)}</small></div><i class=pg style="width:${Math.min(100,x.pos/(x.dur||1)*100)}%"></i></a>`}).join('')}</div></section>`}catch(e){console.warn('Continue-watching data unavailable:',e)}}
+if(me){try{const{data,error}=await withTimeout(sb.from('progress').select('*,episodes(id,title,number,thumb)').eq('user_id',me.id).order('updated_at',{ascending:false}).limit(10),8000,'Continue Watching');if(error)throw error;const l=(data||[]).filter(x=>x.episodes&&p.find(a=>a.id==x.anime_id));if(l.length)cw=`<section class="w rv"><div class=sh><div><h2>Continue Watching</h2><p>Pick up where you left off</p></div></div><div class=rw>${l.map(x=>{const a=p.find(a=>a.id==x.anime_id);return`<a class=cw href="/w/${x.episode_id}">${im(x.episodes.thumb||a.background||a.poster,'',a.title+' continue watching thumbnail')}<span class=pl>▶</span><div class=ct><em class=ep>EP ${String(x.episodes.number).padStart(2,'0')}</em><b>${esc(x.episodes.title)}</b><small>${esc(a.title)}</small></div><i class=pg style="width:${Math.min(100,x.pos/(x.dur||1)*100)}%"></i></a>`}).join('')}</div></section>`}catch(e){console.warn('Continue-watching data unavailable:',e)}}
 const g=new Set(p.filter(a=>W.has(a.id)).flatMap(a=>a.genres||[])),rec=p.filter(a=>!W.has(a.id)&&(a.genres||[]).some(x=>g.has(x))).slice(0,12),gs=[...new Set(p.flatMap(a=>a.genres||[]))];
 const intro=`<section id="about" class="w rv seo-intro"><h2>About ANIDUVIA</h2><p>ANIDUVIA brings anime entertainment and dubbing production together. Explore anime series and movies, check available audio languages including Hindi where offered, and discover our voice dubbing and localization projects.</p><p>Browse the catalog by format, genre, and language. Audio availability varies by title.</p><div class=chips><a class=chip href="/s/">Browse Anime</a><a class=chip href="/t/Movie">Anime Movies</a><a class=chip href="/t/Series">Anime Series</a></div></section>`;app.innerHTML=hero(f)+MQ+cw+row('Trending Now','What everyone is watching this week',p.filter(a=>a.trending),1,'/s/')+row('New Releases','Freshly added titles and episodes',p.filter(a=>a.new_release),0,'/s/')+row('Aniduvia Dub','',p.filter(a=>a.dub))+row('Popular Anime Movies','',p.filter(a=>a.type=='Movie'),0,'/t/Movie')+row('Coming Soon','',p.filter(a=>a.coming_soon))+row('All Anime','Everything on ANIDUVIA',p.slice(0,14),0,'/s/')+row('Recommended For You','Based on your wishlist',rec)+(gs.length?`<section class="w rv"><h2>Browse by Genre</h2><div class=chips>${gs.map(x=>`<a class=chip href="/g/${encodeURIComponent(x)}">${esc(x)}</a>`).join('')}</div></section>`:'')+(p.some(a=>(a.languages||[]).length)?`<section class="w rv"><h2>Browse by Language</h2><div class=chips>${LG.map(l=>`<a class=chip href="/l/${l}">${lb(l)}</a>`).join('')}</div></section>`:'')+intro;
 app.removeAttribute('aria-busy');hx=0;if(f.length>1)hi=setInterval(()=>hp||hg(1),6500)}
@@ -262,22 +262,32 @@ const url=await upv(f,'videos',p=>{b.style.width=(p*100)+'%';s.textContent='Uplo
 catch(e){s.textContent='＋ Tap to choose video';b.style.width=0;toast('Upload failed: '+e.message)}}
 async function sk(i){const f=i.files[0];if(!f)return;const l=i.closest('.pk'),s=l.querySelector('span');try{let t=await f.text();if(!/^\s*WEBVTT/.test(t))t='WEBVTT\n\n'+t.replace(/(\d+:\d+:\d+),(\d+)/g,'$1.$2');const p=`subs/${Date.now()}.vtt`,r=await sb.storage.from('media').upload(p,new Blob([t],{type:'text/vtt'}),{contentType:'text/vtt'});if(r.error)throw r.error;l.querySelector('[data-f=subtitle_url]').value=sb.storage.from('media').getPublicUrl(p).data.publicUrl;s.textContent='✓ Subtitles added. Tap to replace'}catch(e){toast('Subtitle upload failed: '+e.message)}}
 /* ---------- boot ---------- */
+const withTimeout=(task,ms,label)=>Promise.race([task,new Promise((_,reject)=>setTimeout(()=>reject(new Error(label+' timed out')),ms))]);
 (async()=>{
   const sp=$('#sp');
   if(location.hash.startsWith('/'))history.replaceState({},'',location.hash.slice(1));
+  const catalogTask=loadA();
+  let catalogTimedOut=false;
+  catalogTask.then(()=>{if(catalogTimedOut){catalogTimedOut=false;R()}}).catch(()=>{});
   try{
-    const [_,sessionResult]=await Promise.all([loadA(),sb.auth.getSession()]);
-    await setU(sessionResult.data.session);
-  }catch(e){console.error('ANIDUVIA startup:',e);try{await setU(null)}catch(_){}}
+    const [_,sessionResult]=await Promise.all([
+      withTimeout(catalogTask,10000,'Anime catalog'),
+      withTimeout(sb.auth.getSession(),7000,'Session check')
+    ]);
+    await withTimeout(setU(sessionResult.data.session),7000,'User session');
+  }catch(e){
+    console.error('ANIDUVIA startup:',e);
+    try{await setU(null)}catch(_){}
+  }
   try{
     sb.auth.onAuthStateChange((ev,s)=>{
       if(ev=='PASSWORD_RECOVERY'){go('/me');toast('Set your new password below')}
       if((s?.user?.id||0)!=(me?.id||0))setU(s).then(R).catch(e=>console.error('ANIDUVIA auth update:',e))
     });
   }catch(e){console.error('ANIDUVIA auth listener:',e)}
-  try{await R()}catch(e){
+  try{await withTimeout(R(),10000,'Page render')}catch(e){
     console.error('ANIDUVIA render startup:',e);
-    app.innerHTML='<section class="w"><h2>ANIDUVIA</h2><p>We could not load the page. Please check your connection and refresh.</p><button class="bt" onclick="location.reload()">Refresh</button></section>';
+    app.innerHTML='<section class="w"><h2>ANIDUVIA</h2><p>The page is taking longer than expected. Check your connection and try again.</p><button class="bt" onclick="location.reload()">Retry</button></section>';
   }finally{
     requestAnimationFrame(()=>{
       app.classList.add('page-enter');
