@@ -291,9 +291,9 @@ const withTimeout=(task,ms,label)=>Promise.race([task,new Promise((_,reject)=>se
   }).catch(e=>console.warn('ANIDUVIA session check:',e));
 
   // Render the current route immediately, then reveal the page even if remote data is slow.
-  try{R()}catch(e){
+  try{await R()}catch(e){
     console.error('ANIDUVIA initial render:',e);
-    app.innerHTML='<section class="w"><h2>ANIDUVIA</h2><p>We could not start this page. Please retry.</p><button class="bt" onclick="location.reload()">Retry</button></section>';
+    app.innerHTML='<section class="w"><h2>ANIDUVIA</h2><p>We could not start this page: '+esc(e?.message||'Unknown error')+'. Please retry.</p><button class="bt" onclick="location.reload()">Retry</button></section>';
   }finally{
     requestAnimationFrame(()=>{
       app.classList.add('page-enter');
