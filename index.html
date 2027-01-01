@@ -182,7 +182,7 @@ addEventListener('hashchange',R);
 /* ---------- home ---------- */
 const LG=['Hindi','English','Japanese','Bengali','Tamil','Telugu','Kannada','Malayalam','Korean','Chinese','French','Spanish','German','Arabic','Russian'],lb=l=>l=='Japanese'?'Japanese':l+' Dub',lc=l=>({Hindi:'HI',English:'EN',Japanese:'JP',Bengali:'BN',Tamil:'TA',Telugu:'TE',Kannada:'KN',Malayalam:'ML',Korean:'KO',Chinese:'ZH',French:'FR',Spanish:'ES',German:'DE',Arabic:'AR',Russian:'RU'}[l]||String(l).slice(0,2).toUpperCase());
 const uniqText=items=>{const out=[],seen=new Set();for(const x of items.flat(Infinity)){const v=String(x||'').trim(),k=v.toLocaleLowerCase();if(v&&!seen.has(k)){seen.add(k);out.push(v)}}return out};
-const normAnimeTitle=v=>String(v||'').normalize('NFKC').toLocaleLowerCase().replace(/[^\\p{L}\\p{N}]+/gu,' ').trim();
+const normAnimeTitle=v=>String(v||'').normalize('NFKC').toLocaleLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim();
 const groupAnime=list=>{
  const groups=new Map(),out=[],autoBuckets=new Map(),autoKeys=new Map();
  for(const a of list){
