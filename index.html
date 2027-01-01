@@ -28,14 +28,14 @@
 <meta name="twitter:image:alt" content="ANIDUVIA logo">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"Aniduvia","alternateName":["ANIDUVIA"],"url":"https://aniduvia.pages.dev/"},{"@type":"Organization","name":"ANIDUVIA","url":"https://aniduvia.pages.dev/","description":"Anime entertainment, dubbing, voice localization, and studio projects from ANIDUVIA.","logo":"https://aniduvia.pages.dev/logo.png"}]}</script>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="preconnect" href="https://azytoysvvbkxyyaclcpi.supabase.co" crossorigin>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script><link rel="stylesheet" href="/style.css?v=21">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script><link rel="stylesheet" href="/style.css?v=22">
 </head><body>
-<noscript><main><h1>ANIDUVIA | Anime, Movies &amp; Dubbing Studio</h1><p>ANIDUVIA is an anime entertainment and dubbing studio. Explore anime series and movies, browse available audio languages, and discover dubbed titles and studio projects.</p><section aria-labelledby="noscript-about"><h2 id="noscript-about">About ANIDUVIA</h2><p>ANIDUVIA brings anime entertainment and dubbing production together. Explore anime series and movies, check available audio languages including Hindi where offered, and discover voice dubbing and localization projects. Audio availability varies by title.</p></section><nav aria-label="Main navigation"><a href="/s/">Browse Anime</a> · <a href="/t/Movie">Anime Movies</a> · <a href="/t/Series">Anime Series</a></nav><p>Please enable JavaScript to use the full ANIDUVIA experience.</p></main></noscript><div id=sp><img src="/logo.png" alt="ANIDUVIA logo" fetchpriority="high"><i></i><b></b></div><script>window.__aniduviaSplashGuard=setTimeout(()=>{const s=document.getElementById('sp'),a=document.getElementById('app');if(s){s.remove();if(a&&!a.innerHTML.trim())a.innerHTML='<section class="w"><h2>ANIDUVIA</h2><p>Startup is taking longer than expected. Please check your connection and retry.</p><button class="bt" onclick="location.reload()">Retry</button></section>'}},16000)</script>
+<noscript><main><h1>ANIDUVIA | Anime, Movies &amp; Dubbing Studio</h1><p>ANIDUVIA is an anime entertainment and dubbing studio. Explore anime series and movies, browse available audio languages, and discover dubbed titles and studio projects.</p><section aria-labelledby="noscript-about"><h2 id="noscript-about">About ANIDUVIA</h2><p>ANIDUVIA brings anime entertainment and dubbing production together. Explore anime series and movies, check available audio languages including Hindi where offered, and discover voice dubbing and localization projects. Audio availability varies by title.</p></section><nav aria-label="Main navigation"><a href="/s/">Browse Anime</a> · <a href="/t/Movie">Anime Movies</a> · <a href="/t/Series">Anime Series</a></nav><p>Please enable JavaScript to use the full ANIDUVIA experience.</p></main></noscript><div id=sp><img src="/logo.png" alt="ANIDUVIA logo" fetchpriority="high"><i></i><b></b></div>
 <header><a href="/"><img class=logo src="/logo.png" alt=ANIDUVIA></a>
 <nav><a href="/">Home</a><a href="/s/">Browse</a><a href="/t/Movie">Movies</a><a href="/t/Series">Series</a><a href="/wish">Wishlist</a></nav>
 <div class=sp></div><div class=sbox><input id=q placeholder="Search anime…" autocomplete=off><div class=sg></div></div>
 <button class=ib id=sf title="Sound effects">🔊</button><button class=ib id=pb></button><button class="ib hm" onclick="$('#dr').classList.toggle('on')">☰</button></header>
-<div id=pm class=pm></div><div id=dr></div><main id=app></main><footer id=ft></footer><div id=md></div><div id=ts></div>
+<div id=pm class=pm></div><div id=dr></div><main id=app><section class=w><h2>ANIDUVIA</h2><p>Loading page content...</p><button class=bt onclick="location.reload()">Retry</button></section></main><footer id=ft></footer><div id=md></div><div id=ts></div>
 <script>
 const C={URL:'https://azytoysvvbkxyyaclcpi.supabase.co',KEY:'sb_publishable_ahRcqgM4Nql8Jv2OSdyKAw_-7Uv4lM0',GOOGLE:true,SITE:'https://aniduvia.pages.dev/',MAXMB:50,L:{yt:'https://youtube.com/@aniduvia',ig:'https://www.instagram.com/aniduvia_studio?dmpr=MWRzamNqZnV6dW1pbw==',tg:'https://t.me/aniduvia_studio'}};
 const sb=supabase.createClient(C.URL,C.KEY),$=s=>document.querySelector(s),app=$('#app');
@@ -265,41 +265,39 @@ async function sk(i){const f=i.files[0];if(!f)return;const l=i.closest('.pk'),s=
 const withTimeout=(task,ms,label)=>Promise.race([task,new Promise((_,reject)=>setTimeout(()=>reject(new Error(label+' timed out')),ms))]);
 (async()=>{
   const sp=$('#sp');
+  const dismissSplash=()=>{
+    if(!sp||!sp.isConnected)return;
+    sp.classList.add('leaving');
+    setTimeout(()=>{if(sp.isConnected)sp.remove()},300);
+  };
   if(location.hash.startsWith('/'))history.replaceState({},'',location.hash.slice(1));
-  const catalogTask=loadA();
-  let initialRenderStarted=false;
-  catalogTask.then(()=>{if(initialRenderStarted)R()}).catch(()=>{});
-  try{
-    const [_,sessionResult]=await Promise.all([
-      withTimeout(catalogTask,10000,'Anime catalog'),
-      withTimeout(sb.auth.getSession(),7000,'Session check')
-    ]);
-    await withTimeout(setU(sessionResult.data.session),7000,'User session');
-  }catch(e){
-    console.error('ANIDUVIA startup:',e);
-    try{await setU(null)}catch(_){}
-  }
+
+  // Register auth updates without making the first page render wait for them.
   try{
     sb.auth.onAuthStateChange((ev,s)=>{
       if(ev=='PASSWORD_RECOVERY'){go('/me');toast('Set your new password below')}
-      if((s?.user?.id||0)!=(me?.id||0))setU(s).then(R).catch(e=>console.error('ANIDUVIA auth update:',e))
+      if((s?.user?.id||0)!=(me?.id||0))setU(s).then(R).catch(e=>console.error('ANIDUVIA auth update:',e));
     });
   }catch(e){console.error('ANIDUVIA auth listener:',e)}
-  initialRenderStarted=true;
-  try{await withTimeout(R(),10000,'Page render')}catch(e){
-    console.error('ANIDUVIA render startup:',e);
-    app.innerHTML='<section class="w"><h2>ANIDUVIA</h2><p>The page is taking longer than expected. Check your connection and try again.</p><button class="bt" onclick="location.reload()">Retry</button></section>';
+
+  // Fetch the catalog and session in the background. Neither request blocks the first render.
+  loadA().then(()=>R()).catch(e=>{
+    console.error('ANIDUVIA catalog load:',e);
+    if(!A.length)app.innerHTML='<section class="w"><h2>ANIDUVIA</h2><p>We could not load the anime catalog. Check your connection and retry.</p><button class="bt" onclick="location.reload()">Retry</button></section>';
+  });
+  sb.auth.getSession().then(async result=>{
+    await setU(result.data.session);
+    await R();
+  }).catch(e=>console.warn('ANIDUVIA session check:',e));
+
+  // Render the current route immediately, then reveal the page even if remote data is slow.
+  try{R()}catch(e){
+    console.error('ANIDUVIA initial render:',e);
+    app.innerHTML='<section class="w"><h2>ANIDUVIA</h2><p>We could not start this page. Please retry.</p><button class="bt" onclick="location.reload()">Retry</button></section>';
   }finally{
-    clearTimeout(window.__aniduviaSplashGuard);
     requestAnimationFrame(()=>{
       app.classList.add('page-enter');
-      if(sp){
-        const removeSplash=()=>{if(sp.isConnected)sp.remove()};
-        sp.classList.add('leaving');
-        sp.addEventListener('animationend',removeSplash,{once:true});
-        setTimeout(removeSplash,350);
-      }
+      dismissSplash();
     });
   }
-})();
-</script></body></html>
+})();</script></body></html>
