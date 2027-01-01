@@ -267,8 +267,8 @@ const withTimeout=(task,ms,label)=>Promise.race([task,new Promise((_,reject)=>se
   const sp=$('#sp');
   if(location.hash.startsWith('/'))history.replaceState({},'',location.hash.slice(1));
   const catalogTask=loadA();
-  let catalogTimedOut=false;
-  catalogTask.then(()=>{if(catalogTimedOut){catalogTimedOut=false;R()}}).catch(()=>{});
+  let initialRenderStarted=false;
+  catalogTask.then(()=>{if(initialRenderStarted)R()}).catch(()=>{});
   try{
     const [_,sessionResult]=await Promise.all([
       withTimeout(catalogTask,10000,'Anime catalog'),
@@ -285,6 +285,7 @@ const withTimeout=(task,ms,label)=>Promise.race([task,new Promise((_,reject)=>se
       if((s?.user?.id||0)!=(me?.id||0))setU(s).then(R).catch(e=>console.error('ANIDUVIA auth update:',e))
     });
   }catch(e){console.error('ANIDUVIA auth listener:',e)}
+  initialRenderStarted=true;
   try{await withTimeout(R(),10000,'Page render')}catch(e){
     console.error('ANIDUVIA render startup:',e);
     app.innerHTML='<section class="w"><h2>ANIDUVIA</h2><p>The page is taking longer than expected. Check your connection and try again.</p><button class="bt" onclick="location.reload()">Retry</button></section>';
