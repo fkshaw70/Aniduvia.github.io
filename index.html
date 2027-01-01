@@ -167,7 +167,14 @@ try{if(!r)await home();else if(r=='a')await detail(a);else if(r=='w')await watch
 addEventListener('hashchange',R);
 /* ---------- home ---------- */
 const LG=['Hindi','English','Japanese'],lb=l=>l=='Japanese'?'Japanese':l+' Dub',lc=l=>({Hindi:'HI',English:'EN',Japanese:'JP'}[l]||l.slice(0,2).toUpperCase());
-const groupAnime=list=>{const m=new Map();for(const a of list){const key=[String(a.title||a.alt_title||'').trim().toLowerCase().replace(/[^a-z0-9]+/g,''),String(a.type||'').toLowerCase(),String(a.year||'')].join('|');if(!key.replace(/\|/g,'')){m.set('id:'+a.id,{...a,_variantIds:[a.id],_variants:[a]});continue}const old=m.get(key);if(!old){m.set(key,{...a,_variantIds:[a.id],_variants:[a]});continue}old._variantIds.push(a.id);old._variants.push(a);old.languages=[...new Set([...(old.languages||[]),...(a.languages||[])])];old.genres=[...new Set([...(old.genres||[]),...(a.genres||[])])];if(!old.poster&&a.poster)old.poster=a.poster;if(!old.background&&a.background)old.background=a.background;if(a.rating>old.rating)old.rating=a.rating;if(a.featured)old.featured=true;if(a.trending)old.trending=true;if(a.new_release)old.new_release=true;if(a.dub)old.dub=true}return [...m.values()]};
+const groupAnime=list=>{
+const groups=[];
+const norm=v=>String(v||'').trim().toLowerCase().replace(/[^a-z0-9]+/g,'');
+const names=a=>[a.title,a.alt_title].flatMap(v=>Array.isArray(v)?v:[v]).map(norm).filter(Boolean);
+const merge=(g,a)=>{g._variantIds.push(a.id);g._variants.push(a);g.languages=[...new Set([...(g.languages||[]),...(a.languages||[])])];g.genres=[...new Set([...(g.genres||[]),...(a.genres||[])])];if(!g.poster&&a.poster)g.poster=a.poster;if(!g.background&&a.background)g.background=a.background;if(Number(a.rating)>Number(g.rating||0))g.rating=a.rating;if(a.featured)g.featured=true;if(a.trending)g.trending=true;if(a.new_release)g.new_release=true;if(a.dub)g.dub=true;if(a.coming_soon)g.coming_soon=true;if(!g.synopsis&&a.synopsis)g.synopsis=a.synopsis;if(!g.studio&&a.studio)g.studio=a.studio;if(!g.year&&a.year)g.year=a.year};
+for(const a of list){const an=names(a),type=String(a.type||'').toLowerCase(),year=String(a.year||'').trim();let hits=groups.filter(g=>String(g.type||'').toLowerCase()===type&&(!year||!g.year||String(g.year)===year)&&an.some(n=>g._groupNames.includes(n)));if(!hits.length){groups.push({...a,_variantIds:[a.id],_variants:[a],_groupNames:an});continue}const g=hits[0];merge(g,a);g._groupNames=[...new Set([...g._groupNames,...an])];for(const extra of hits.slice(1)){for(const v of extra._variants)merge(g,v);g._groupNames=[...new Set([...g._groupNames,...extra._groupNames])];groups.splice(groups.indexOf(extra),1)}}
+return groups.map(g=>{delete g._groupNames;return g})
+};
 const cd=(a,i,j=0)=>`<a class=card style="--i:${j}" href="#/a/${a.id}">${im(a.poster)}${i!=null?`<em class=rk>${i+1}</em>`:''}<span class=rt>★ ${a.rating??'–'}</span><div class=ct><b>${esc(a.title)}</b><small>${a.year||''} · ${a.type} · ${esc((a.genres||[])[0]||'')}</small>${(a.languages||[]).length?`<div class=lgs>${a.languages.map(l=>`<i title="${lb(l)}">${lc(l)}</i>`).join('')}</div>`:''}</div></a>`;
 const row=(t,s,l,rk,more)=>l.length?`<section class="w rv"><div class=sh><div><h2>${t}</h2><p>${s}</p></div>${more?`<a class=ib href="${more}">View all →</a>`:''}</div><div class=rw>${l.map((a,k)=>cd(a,rk?k:null,k)).join('')}</div></section>`:'';
 const wd=t=>String(t).split(' ').map((w,j)=>`<span class=wd>${[...w].map((c,i)=>`<span style="--i:${i+j*3}">${esc(c)}</span>`).join('')}</span>`).join(' ');
@@ -188,17 +195,24 @@ function wish(){if(!me){app.innerHTML='<section class=w><h2>Wishlist</h2><p clas
 async function tw(id){if(!me)return auth();if(W.has(id)){await sb.from('wishlist').delete().match({user_id:me.id,anime_id:id});W.delete(id)}else{await sb.from('wishlist').insert({user_id:me.id,anime_id:id});W.add(id)}$('#wb').textContent=W.has(id)?'♥ In Wishlist':'♡ Add to Wishlist'}
 /* ---------- detail ---------- */
 let detailLanguageState={anime:null,episodes:[],selected:''};
+function episodeMatchesLanguage(x,lang,a){
+const explicit=String(x.language||'').trim().toLowerCase();
+if(explicit)return explicit===String(lang||'').trim().toLowerCase();
+const owner=(a._variants||[a]).find(v=>v.id===x.anime_id);
+const declared=owner?.languages||[];
+return !declared.length||declared.some(l=>String(l).trim().toLowerCase()===String(lang||'').trim().toLowerCase());
+}
 function renderAnimeEpisodes(){
 const a=detailLanguageState.anime,all=detailLanguageState.episodes,lang=detailLanguageState.selected;
-const ep=all.filter(x=>{const v=String(x.language||'').trim().toLowerCase();return v?v===lang.toLowerCase():(a.languages||[]).length===1&&lang.toLowerCase()===String(a.languages[0]).toLowerCase()});
+const ep=all.filter(x=>episodeMatchesLanguage(x,lang,a));
 const root=$('#anime-episodes');if(!root)return;
-const ss=[...new Set(ep.map(x=>x.season))];
+const ss=[...new Set(ep.map(x=>x.season??1))].sort((x,y)=>x-y);
 root.innerHTML=(a.languages||[]).length?'<div class=bs><label class=mu for=anime-language>Audio language</label><select id=anime-language onchange="pickAnimeLanguage(this.value)">'+a.languages.map(l=>'<option value="'+esc(l)+'"'+(l===lang?' selected':'')+'>'+esc(lb(l))+'</option>').join('')+'</select></div>':'';
-root.innerHTML+=(a.type=='Series'?ss.map(s=>'<h3>Season '+s+'</h3>'+ep.filter(x=>x.season==s).map(x=>'<a class=er href="#/w/'+x.id+'">'+im(x.thumb||a.background)+'<div><b>EP '+x.number+' · '+esc(x.title)+'</b><br><small>'+esc(x.duration||'')+'</small></div></a>').join('')).join(''):'');
+root.innerHTML+=(a.type=='Series'?ss.map(s=>'<h3>Season '+s+'</h3>'+ep.filter(x=>(x.season??1)==s).map(x=>'<a class=er href="#/w/'+x.id+'">'+im(x.thumb||a.background)+'<div><b>EP '+x.number+' · '+esc(x.title)</b><br><small>'+esc(x.duration||'')+'</small></div></a>').join('')).join(''):'');
 if(a.type=='Movie'&&ep[0])root.innerHTML+='<a class=er href="#/w/'+ep[0].id+'">'+im(ep[0].thumb||a.background)+'<div><b>'+esc(ep[0].title||'Watch Movie')+'</b><br><small>'+esc(ep[0].duration||'')+'</small></div></a>';
 if(!ep.length)root.innerHTML+='<p class=mu>No episodes are available in '+esc(lb(lang))+ ' yet.</p>';
 }
-function pickAnimeLanguage(lang){detailLanguageState.selected=lang;renderAnimeEpisodes();const a=detailLanguageState.anime,ep=detailLanguageState.episodes,first=ep.find(x=>{const v=String(x.language||'').trim().toLowerCase();return v?v===lang.toLowerCase():(a.languages||[]).length===1});const status=$('#anime-watch-status');if(status)status.textContent=first?'Available in '+lb(lang):'Episodes coming soon'}
+function pickAnimeLanguage(lang){detailLanguageState.selected=lang;renderAnimeEpisodes();const a=detailLanguageState.anime,ep=detailLanguageState.episodes,first=ep.find(x=>episodeMatchesLanguage(x,lang,a));const status=$('#anime-watch-status');if(status)status.textContent=first?'Available in '+lb(lang):'Episodes coming soon'}
 async function detail(id){
 const base=A.find(x=>x.id==id);if(!base)return app.innerHTML='<p class=w>Anime not found</p>';
 const grouped=groupAnime(A.filter(x=>x.published)).find(x=>(x._variantIds||[x.id]).includes(id))||{...base,_variantIds:[id]};
