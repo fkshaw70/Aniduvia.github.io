@@ -166,7 +166,15 @@ function bs(i){i.oninput=()=>{const n=i.value.toLowerCase().trim(),g=i.nextEleme
 /* ---------- upload ---------- */
 async function up(file,max,folder){const bm=await createImageBitmap(file),s=Math.min(1,max/Math.max(bm.width,bm.height)),c=document.createElement('canvas');c.width=Math.round(bm.width*s);c.height=Math.round(bm.height*s);c.getContext('2d').drawImage(bm,0,0,c.width,c.height);const blob=await new Promise(r=>c.toBlob(r,'image/webp',.86)),path=`${folder}/${Date.now()}.webp`;const{error}=await sb.storage.from('media').upload(path,blob,{contentType:'image/webp'});if(error)throw error;return sb.storage.from('media').getPublicUrl(path).data.publicUrl}
 /* ---------- data & router ---------- */
-async function loadA(){const{data}=await sb.from('anime').select('*').order('created_at',{ascending:false});A=data||[]}
+async function loadA(){
+ const[{data},{data:episodeTags}]=await Promise.all([
+  sb.from('anime').select('*').order('created_at',{ascending:false}),
+  sb.from('episodes').select('anime_id,language').not('language','is',null)
+ ]);
+ const byAnime=new Map();
+ (episodeTags||[]).forEach(x=>{const lang=String(x.language||'').trim();if(!lang)return;const id=String(x.anime_id);if(!byAnime.has(id))byAnime.set(id,[]);byAnime.get(id).push(lang)});
+ A=(data||[]).map(a=>({...a,languages:uniqText([...(a.languages||[]),...(byAnime.get(String(a.id))||[])])}));
+}
 const rv=()=>{const o=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&(e.target.classList.add('in'),o.unobserve(e.target))),{threshold:.08});document.querySelectorAll('.rv').forEach(x=>o.observe(x))};
 async function R(){clearInterval(hi);clearInterval(yti);$('#dr').classList.remove('on');$('#pm').classList.remove('on');const w=$('#wipe');if(!first){w.classList.remove('go');void w.offsetWidth;w.classList.add('go');SFX.whoosh();await new Promise(r=>setTimeout(r,290))}first=0;scrollTo(0,0);seo();const[,r,a]=(location.hash.slice(1)||'/').split('/').map(decodeURIComponent);
 try{if(!r)await home();else if(r=='a')await detail(a);else if(r=='w')await watch(a);else if(r=='s')browse(a||'');else if(r=='g')browse('',a);else if(r=='t')browse('','',a);else if(r=='l')browse('','','',a);else if(r=='wish')wish();else if(r=='me')await prof();else if(r=='admin')await admin();else app.innerHTML='<p class=w>Page not found</p>'}catch(e){app.innerHTML=`<p class=w>Something went wrong: ${esc(e.message)}</p>`}rv()}
@@ -174,7 +182,41 @@ addEventListener('hashchange',R);
 /* ---------- home ---------- */
 const LG=['Hindi','English','Japanese','Bengali','Tamil','Telugu','Kannada','Malayalam','Korean','Chinese','French','Spanish','German','Arabic','Russian'],lb=l=>l=='Japanese'?'Japanese':l+' Dub',lc=l=>({Hindi:'HI',English:'EN',Japanese:'JP',Bengali:'BN',Tamil:'TA',Telugu:'TE',Kannada:'KN',Malayalam:'ML',Korean:'KO',Chinese:'ZH',French:'FR',Spanish:'ES',German:'DE',Arabic:'AR',Russian:'RU'}[l]||String(l).slice(0,2).toUpperCase());
 const uniqText=items=>{const out=[],seen=new Set();for(const x of items.flat(Infinity)){const v=String(x||'').trim(),k=v.toLocaleLowerCase();if(v&&!seen.has(k)){seen.add(k);out.push(v)}}return out};
-const groupAnime=list=>{const groups=new Map(),out=[];for(const a of list){const key=String(a.catalog_group_id||'').trim();if(!key){out.push({...a,_variantIds:[a.id],_variants:[a]});continue}let g=groups.get(key);if(!g){g={...a,_variantIds:[],_variants:[],languages:[],genres:[]};groups.set(key,g);out.push(g)}g._variantIds.push(a.id);g._variants.push(a);g.languages=uniqText([...(g.languages||[]),...(a.languages||[])]);g.genres=uniqText([...(g.genres||[]),...(a.genres||[])]);if(!g.poster&&a.poster)g.poster=a.poster;if(!g.background&&a.background)g.background=a.background;if(!g.synopsis&&a.synopsis)g.synopsis=a.synopsis;if(!g.alt_title&&a.alt_title)g.alt_title=a.alt_title;if(Number(a.rating)>Number(g.rating||0))g.rating=a.rating;['featured','trending','new_release','dub','coming_soon'].forEach(k=>{if(a[k])g[k]=true})}return out.map(g=>({...g,_variantIds:[...new Set(g._variantIds||[g.id])]}))};
+const normAnimeTitle=v=>String(v||'').normalize('NFKC').toLocaleLowerCase().replace(/[^\\p{L}\\p{N}]+/gu,' ').trim();
+const groupAnime=list=>{
+ const groups=new Map(),out=[],autoBuckets=new Map(),autoKeys=new Map();
+ for(const a of list){
+  if(String(a.catalog_group_id||'').trim())continue;
+  const title=normAnimeTitle(a.title),langs=uniqText(a.languages||[]).map(x=>x.toLocaleLowerCase());
+  if(!title||!langs.length)continue;
+  const key=[title,String(a.type||'').toLowerCase(),String(a.year||'').trim()].join('|');
+  if(!autoBuckets.has(key))autoBuckets.set(key,[]);
+  autoBuckets.get(key).push({a,langs});
+ }
+ for(const [key,bucket] of autoBuckets){
+  if(bucket.length<2)continue;
+  const seen=new Set();let safe=true;
+  for(const item of bucket){if(item.langs.some(l=>seen.has(l))){safe=false;break}item.langs.forEach(l=>seen.add(l))}
+  if(safe)bucket.forEach(({a})=>autoKeys.set(String(a.id),'auto:'+key));
+ }
+ for(const a of list){
+  const manual=String(a.catalog_group_id||'').trim();
+  const key=manual?'manual:'+manual:autoKeys.get(String(a.id));
+  if(!key){out.push({...a,_variantIds:[a.id],_variants:[a]});continue}
+  let g=groups.get(key);
+  if(!g){g={...a,_variantIds:[],_variants:[],languages:[],genres:[]};groups.set(key,g);out.push(g)}
+  g._variantIds.push(a.id);g._variants.push(a);
+  g.languages=uniqText([...(g.languages||[]),...(a.languages||[])]);
+  g.genres=uniqText([...(g.genres||[]),...(a.genres||[])]);
+  if(!g.poster&&a.poster)g.poster=a.poster;
+  if(!g.background&&a.background)g.background=a.background;
+  if(!g.synopsis&&a.synopsis)g.synopsis=a.synopsis;
+  if(!g.alt_title&&a.alt_title)g.alt_title=a.alt_title;
+  if(Number(a.rating)>Number(g.rating||0))g.rating=a.rating;
+  ['featured','trending','new_release','dub','coming_soon'].forEach(k=>{if(a[k])g[k]=true});
+ }
+ return out.map(g=>({...g,_variantIds:[...new Set(g._variantIds||[g.id])]}))
+};
 const hasWish=a=>(a._variantIds||[a.id]).some(id=>W.has(id));
 const cd=(a,i,j=0)=>`<a class=card style="--i:${j}" href="#/a/${a.id}">${im(a.poster)}${i!=null?`<em class=rk>${i+1}</em>`:''}<span class=rt>★ ${a.rating??'–'}</span><div class=ct><b>${esc(a.title)}</b><small>${a.year||''} · ${a.type} · ${esc((a.genres||[])[0]||'')}</small>${(a.languages||[]).length?`<div class=lgs>${a.languages.map(l=>`<i title="${lb(l)}">${lc(l)}</i>`).join('')}</div>`:''}</div></a>`;
 const row=(t,s,l,rk,more)=>l.length?`<section class="w rv"><div class=sh><div><h2>${t}</h2><p>${s}</p></div>${more?`<a class=ib href="${more}">View all →</a>`:''}</div><div class=rw>${l.map((a,k)=>cd(a,rk?k:null,k)).join('')}</div></section>`:'';
