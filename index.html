@@ -188,24 +188,17 @@ function wish(){if(!me){app.innerHTML='<section class=w><h2>Wishlist</h2><p clas
 async function tw(id){if(!me)return auth();if(W.has(id)){await sb.from('wishlist').delete().match({user_id:me.id,anime_id:id});W.delete(id)}else{await sb.from('wishlist').insert({user_id:me.id,anime_id:id});W.add(id)}$('#wb').textContent=W.has(id)?'♥ In Wishlist':'♡ Add to Wishlist'}
 /* ---------- detail ---------- */
 let detailLanguageState={anime:null,episodes:[],selected:''};
-function episodeMatchesLanguage(x,lang,a){
-const explicit=String(x.language||'').trim().toLowerCase();
-if(explicit)return explicit===String(lang||'').trim().toLowerCase();
-const owner=(a._variants||[a]).find(v=>v.id===x.anime_id);
-const declared=owner?.languages||[];
-return !declared.length||declared.some(l=>String(l).trim().toLowerCase()===String(lang||'').trim().toLowerCase());
-}
 function renderAnimeEpisodes(){
 const a=detailLanguageState.anime,all=detailLanguageState.episodes,lang=detailLanguageState.selected;
-const ep=all.filter(x=>episodeMatchesLanguage(x,lang,a));
+const ep=all.filter(x=>{const v=String(x.language||'').trim().toLowerCase();return v?v===lang.toLowerCase():(a.languages||[]).length===1&&lang.toLowerCase()===String(a.languages[0]).toLowerCase()});
 const root=$('#anime-episodes');if(!root)return;
-const ss=[...new Set(ep.map(x=>x.season??1))].sort((x,y)=>x-y);
+const ss=[...new Set(ep.map(x=>x.season))];
 root.innerHTML=(a.languages||[]).length?'<div class=bs><label class=mu for=anime-language>Audio language</label><select id=anime-language onchange="pickAnimeLanguage(this.value)">'+a.languages.map(l=>'<option value="'+esc(l)+'"'+(l===lang?' selected':'')+'>'+esc(lb(l))+'</option>').join('')+'</select></div>':'';
-root.innerHTML+=(a.type=='Series'?ss.map(s=>'<h3>Season '+s+'</h3>'+ep.filter(x=>(x.season??1)==s).map(x=>'<a class=er href="#/w/'+x.id+'">'+im(x.thumb||a.background)+'<div><b>EP '+x.number+' · '+esc(x.title)</b><br><small>'+esc(x.duration||'')+'</small></div></a>').join('')).join(''):'');
+root.innerHTML+=(a.type=='Series'?ss.map(s=>'<h3>Season '+s+'</h3>'+ep.filter(x=>x.season==s).map(x=>'<a class=er href="#/w/'+x.id+'">'+im(x.thumb||a.background)+'<div><b>EP '+x.number+' · '+esc(x.title)+'</b><br><small>'+esc(x.duration||'')+'</small></div></a>').join('')).join(''):'');
 if(a.type=='Movie'&&ep[0])root.innerHTML+='<a class=er href="#/w/'+ep[0].id+'">'+im(ep[0].thumb||a.background)+'<div><b>'+esc(ep[0].title||'Watch Movie')+'</b><br><small>'+esc(ep[0].duration||'')+'</small></div></a>';
 if(!ep.length)root.innerHTML+='<p class=mu>No episodes are available in '+esc(lb(lang))+ ' yet.</p>';
 }
-function pickAnimeLanguage(lang){detailLanguageState.selected=lang;renderAnimeEpisodes();const a=detailLanguageState.anime,ep=detailLanguageState.episodes,first=ep.find(x=>episodeMatchesLanguage(x,lang,a));const status=$('#anime-watch-status');if(status)status.textContent=first?'Available in '+lb(lang):'Episodes coming soon'}
+function pickAnimeLanguage(lang){detailLanguageState.selected=lang;renderAnimeEpisodes();const a=detailLanguageState.anime,ep=detailLanguageState.episodes,first=ep.find(x=>{const v=String(x.language||'').trim().toLowerCase();return v?v===lang.toLowerCase():(a.languages||[]).length===1});const status=$('#anime-watch-status');if(status)status.textContent=first?'Available in '+lb(lang):'Episodes coming soon'}
 async function detail(id){
 const base=A.find(x=>x.id==id);if(!base)return app.innerHTML='<p class=w>Anime not found</p>';
 const grouped=groupAnime(A.filter(x=>x.published)).find(x=>(x._variantIds||[x.id]).includes(id))||{...base,_variantIds:[id]};
