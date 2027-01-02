@@ -212,7 +212,7 @@ const groupAnime=list=>{
   const manual=String(localGroups[String(a.id)]||'').trim();
   const info=titleInfo.get(String(a.id))||animeTitleInfo(a.title);
   const forcedKey=forcedTitles.get(info.key);
-  const key=forcedKey||(manual?'local:'+manual:autoKeys.get(String(a.id)));
+  const key=manual?'local:'+manual:(forcedKey||autoKeys.get(String(a.id)));
   if(!key){out.push({...a,_variantIds:[a.id],_variants:[a]});continue}
   let g=groups.get(key);
   if(!g){g={...a,title:info.tagged?info.base:a.title,_variantIds:[],_variants:[],languages:[],genres:[]};groups.set(key,g);out.push(g)}
