@@ -197,7 +197,7 @@ const groupAnime=list=>{
   if(String(a.catalog_group_id||'').trim())continue;
   const info=animeTitleInfo(a.title);titleInfo.set(String(a.id),info);
   if(!info.key)continue;
-  const key=[info.key,String(a.type||'').toLowerCase(),String(a.year||'').trim()].join('|');
+  const key=[info.key,String(a.type||'').toLowerCase()].join('|');
   if(!autoBuckets.has(key))autoBuckets.set(key,[]);
   autoBuckets.get(key).push(a);
  }
