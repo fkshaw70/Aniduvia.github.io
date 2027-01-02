@@ -192,11 +192,16 @@ const animeTitleInfo=value=>{
  return {base:base||raw,key:normAnimeTitle(base||raw),language,tagged:!!match};
 };
 const groupAnime=list=>{
- const groups=new Map(),out=[],autoBuckets=new Map(),autoKeys=new Map(),titleInfo=new Map();
+ const groups=new Map(),out=[],autoBuckets=new Map(),autoKeys=new Map(),titleInfo=new Map(),forcedManualKeys=new Map();
+ const forcedTitles=new Map([
+  [normAnimeTitle('Summer Ghost'),'forced:summer-ghost'],
+  [normAnimeTitle('Please Take My Brother Away'),'forced:please-take-my-brother-away']
+ ]);
  for(const a of list){
-  if(String(a.catalog_group_id||'').trim())continue;
   const info=animeTitleInfo(a.title);titleInfo.set(String(a.id),info);
-  if(!info.key)continue;
+  const forcedKey=forcedTitles.get(info.key),manual=String(a.catalog_group_id||'').trim();
+  if(forcedKey&&manual)forcedManualKeys.set(manual,forcedKey);
+  if(manual||!info.key||forcedKey)continue;
   const key=[info.key,String(a.type||'').toLowerCase()].join('|');
   if(!autoBuckets.has(key))autoBuckets.set(key,[]);
   autoBuckets.get(key).push(a);
@@ -207,9 +212,10 @@ const groupAnime=list=>{
  }
  for(const a of list){
   const manual=String(a.catalog_group_id||'').trim();
-  const key=manual?'manual:'+manual:autoKeys.get(String(a.id));
-  if(!key){out.push({...a,_variantIds:[a.id],_variants:[a]});continue}
   const info=titleInfo.get(String(a.id))||animeTitleInfo(a.title);
+  const forcedKey=forcedTitles.get(info.key)|| (manual?forcedManualKeys.get(manual):null);
+  const key=forcedKey||(manual?'manual:'+manual:autoKeys.get(String(a.id)));
+  if(!key){out.push({...a,_variantIds:[a.id],_variants:[a]});continue}
   let g=groups.get(key);
   if(!g){g={...a,title:info.tagged?info.base:a.title,_variantIds:[],_variants:[],languages:[],genres:[]};groups.set(key,g);out.push(g)}
   g._variantIds.push(a.id);g._variants.push(a);
