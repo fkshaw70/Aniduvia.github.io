@@ -183,30 +183,43 @@ addEventListener('hashchange',R);
 const LG=['Hindi','English','Japanese','Bengali','Tamil','Telugu','Kannada','Malayalam','Korean','Chinese','French','Spanish','German','Arabic','Russian'],lb=l=>l=='Japanese'?'Japanese':l+' Dub',lc=l=>({Hindi:'HI',English:'EN',Japanese:'JP',Bengali:'BN',Tamil:'TA',Telugu:'TE',Kannada:'KN',Malayalam:'ML',Korean:'KO',Chinese:'ZH',French:'FR',Spanish:'ES',German:'DE',Arabic:'AR',Russian:'RU'}[l]||String(l).slice(0,2).toUpperCase());
 const uniqText=items=>{const out=[],seen=new Set();for(const x of items.flat(Infinity)){const v=String(x||'').trim(),k=v.toLocaleLowerCase();if(v&&!seen.has(k)){seen.add(k);out.push(v)}}return out};
 const normAnimeTitle=v=>String(v||'').normalize('NFKC').toLocaleLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim();
+const animeTitleInfo=value=>{
+ const raw=String(value||'').normalize('NFKC').trim();
+ const languagePattern='Hindi|English|Japanese|Bengali|Tamil|Telugu|Kannada|Malayalam|Korean|Chinese|French|Spanish|German|Arabic|Russian';
+ const match=raw.match(new RegExp('^(.*?)(?:\\s*[\\(\\[]\\s*('+languagePattern+')(?:\\s+(?:Dub|Audio|Version))?\\s*[\\)\\]])$','i'))||raw.match(new RegExp('^(.*?)\\s+[-–|]\\s*('+languagePattern+')(?:\\s+Dub)?$','i'));
+ const base=match?match[1].trim():raw;
+ const language=match?LG.find(x=>x.toLowerCase()===match[2].toLowerCase())||match[2]:'';
+ return {base:base||raw,key:normAnimeTitle(base||raw),language,tagged:!!match};
+};
 const groupAnime=list=>{
- const groups=new Map(),out=[],autoBuckets=new Map(),autoKeys=new Map();
+ const groups=new Map(),out=[],autoBuckets=new Map(),autoKeys=new Map(),titleInfo=new Map(),forcedManualKeys=new Map();
+ const forcedTitles=new Map([
+  [normAnimeTitle('Summer Ghost'),'forced:summer-ghost'],
+  [normAnimeTitle('Please Take My Brother Away'),'forced:please-take-my-brother-away']
+ ]);
  for(const a of list){
-  if(String(a.catalog_group_id||'').trim())continue;
-  const title=normAnimeTitle(a.title),langs=uniqText(a.languages||[]).map(x=>x.toLocaleLowerCase());
-  if(!title||!langs.length)continue;
-  const key=[title,String(a.type||'').toLowerCase(),String(a.year||'').trim()].join('|');
+  const info=animeTitleInfo(a.title);titleInfo.set(String(a.id),info);
+  const forcedKey=forcedTitles.get(info.key),manual=String(a.catalog_group_id||'').trim();
+  if(forcedKey&&manual)forcedManualKeys.set(manual,forcedKey);
+  if(manual||!info.key||forcedKey)continue;
+  const key=[info.key,String(a.type||'').toLowerCase()].join('|');
   if(!autoBuckets.has(key))autoBuckets.set(key,[]);
-  autoBuckets.get(key).push({a,langs});
+  autoBuckets.get(key).push(a);
  }
  for(const [key,bucket] of autoBuckets){
   if(bucket.length<2)continue;
-  const seen=new Set();let safe=true;
-  for(const item of bucket){if(item.langs.some(l=>seen.has(l))){safe=false;break}item.langs.forEach(l=>seen.add(l))}
-  if(safe)bucket.forEach(({a})=>autoKeys.set(String(a.id),'auto:'+key));
+  bucket.forEach(a=>autoKeys.set(String(a.id),'auto:'+key));
  }
  for(const a of list){
   const manual=String(a.catalog_group_id||'').trim();
-  const key=manual?'manual:'+manual:autoKeys.get(String(a.id));
+  const info=titleInfo.get(String(a.id))||animeTitleInfo(a.title);
+  const forcedKey=forcedTitles.get(info.key)|| (manual?forcedManualKeys.get(manual):null);
+  const key=forcedKey||(manual?'manual:'+manual:autoKeys.get(String(a.id)));
   if(!key){out.push({...a,_variantIds:[a.id],_variants:[a]});continue}
   let g=groups.get(key);
-  if(!g){g={...a,_variantIds:[],_variants:[],languages:[],genres:[]};groups.set(key,g);out.push(g)}
+  if(!g){g={...a,title:info.tagged?info.base:a.title,_variantIds:[],_variants:[],languages:[],genres:[]};groups.set(key,g);out.push(g)}
   g._variantIds.push(a.id);g._variants.push(a);
-  g.languages=uniqText([...(g.languages||[]),...(a.languages||[])]);
+  g.languages=uniqText([...(g.languages||[]),...(a.languages||[]),...(info.language?[info.language]:[])]);
   g.genres=uniqText([...(g.genres||[]),...(a.genres||[])]);
   if(!g.poster&&a.poster)g.poster=a.poster;
   if(!g.background&&a.background)g.background=a.background;
