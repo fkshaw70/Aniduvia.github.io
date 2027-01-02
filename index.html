@@ -246,7 +246,7 @@ function episodeLanguage(x,anime=detailLanguageState.anime){
 }
 function renderAnimeEpisodes(){
 const a=detailLanguageState.anime,all=detailLanguageState.episodes,lang=detailLanguageState.selected;
-const languageOptions=uniqText([...(a.languages||[]),...all.map(x=>episodeLanguage(x,a)).filter(Boolean),...(all.some(x=>!episodeLanguage(x,a))?['Unassigned']:[])]);
+const languageOptions=uniqText(['Hindi',...(a.languages||[]),...all.map(x=>episodeLanguage(x,a)).filter(Boolean),...(all.some(x=>!episodeLanguage(x,a))?['Unassigned']:[])]);
 const ep=all.filter(x=>{const v=episodeLanguage(x,a).toLowerCase();return lang==='Unassigned'?!v:v===lang.toLowerCase()});
 const root=$('#anime-episodes');if(!root)return;
 const ss=[...new Set(ep.map(x=>x.season))];
@@ -261,7 +261,7 @@ const base=A.find(x=>x.id==id);if(!base)return app.innerHTML='<p class=w>Anime n
 const grouped=groupAnime(A.filter(x=>x.published)).find(x=>(x._variantIds||[x.id]).includes(id))||{...base,_variantIds:[id]};
 const a=grouped,ids=grouped._variantIds||[id];
 const{data:e}=await sb.from('episodes').select('*').in('anime_id',ids).eq('available',true).order('season').order('number');
-const langs=(a.languages||[]),episodeLangs=uniqText((e||[]).map(x=>episodeLanguage(x,a)).filter(Boolean)),selected=episodeLangs[0]||langs[0]||((e||[]).some(x=>!episodeLanguage(x,a))?'Unassigned':'');
+const langs=(a.languages||[]),episodeLangs=uniqText((e||[]).map(x=>episodeLanguage(x,a)).filter(Boolean)),selected='Hindi';
 detailLanguageState={anime:a,episodes:e||[],selected};
 const rel=groupAnime(A.filter(x=>x.published&&!ids.includes(x.id)&&(x.genres||[]).some(g=>(a.genres||[]).includes(g)))).slice(0,12);
 app.innerHTML='<section class=dh>'+im(a.background||a.poster,'bgi')+'</section><section class="w dt">'+im(a.poster,'pst')+'<div><h1>'+esc(a.title)+'</h1><p class=mu>'+esc(a.alt_title||'')+'</p><div class=chips><span class=chip>'+esc(a.type)+'</span><span class=chip>'+esc(a.status)+'</span>'+langs.map(l=>'<span class=chip>'+esc(lb(l))+'</span>').join('')+'<span class=chip>★ '+(a.rating??'–')+'</span>'+(a.year?'<span class=chip>'+a.year+'</span>':'')+(a.studio?'<span class=chip>'+esc(a.studio)+'</span>':'')+(a.genres||[]).map(g=>'<a class=chip href="#/g/'+encodeURIComponent(g)+'">'+esc(g)+'</a>').join('')+'</div><p class=sy>'+esc(a.synopsis)+'</p><div class=bs><span class=chip id=anime-watch-status>Choose language below</span><button class="bt o" id=wb onclick="tw(\''+a.id+'\')">'+(hasWish(a)?'♥ In Wishlist':'♡ Add to Wishlist')+'</button><button class="bt o" onclick=sh()>Share</button></div></div></section><section class=w id=anime-episodes></section><section class=w><h3>Comments</h3><div id=cm></div></section>'+row('Related anime','',rel);
